@@ -174,6 +174,11 @@ def result_tables() -> None:
           ["Scenario", "Queue, CS", "Queue, OG", "Green, CS", "Green, OG"], rows)
 
 
+def _stacked(top: str, bottom: str) -> str:
+    """A two-line column heading, for narrow columns."""
+    return f"\\shortstack{{{top}\\\\{bottom}}}"
+
+
 def solver_tables() -> None:
     t1 = pd.read_csv(M9 / "solvers" / "t1_summary.csv")
     names = {**SOLVERS, "sgd (100 it.)": "SGD, 100 it.", "sgd (500 it.)": "SGD, 500 it."}
@@ -221,8 +226,8 @@ def solver_tables() -> None:
             row.append("---" if m.empty else f"{m.iterations_median.iloc[0]:g}")
         rows.append(row)
     table("t3", "lrrrr", [
-        "Method", "Quad., $\\kappa=10$", "Quad., $\\kappa=100$", "Rosen.\\ $n=2$",
-        "Rosen.\\ $n=5$",
+        "Method", _stacked("Quad.", "$\\kappa=10$"), _stacked("Quad.", "$\\kappa=100$"),
+        _stacked("Rosen.", "$n=2$"), _stacked("Rosen.", "$n=5$"),
     ], rows)
 
 

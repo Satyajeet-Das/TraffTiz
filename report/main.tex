@@ -1,22 +1,22 @@
 % OptiTraffic: project report.
 % Build:  python report/make_assets.py   then   latexmk -pdf main.tex   (inside report/)
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper,twocolumn]{article}
 
 % ---------------------------------------------------------------- cover details
-\newcommand{\Institution}{Indian Institute of Information Technology Raichur}
 \newcommand{\CourseName}{MA402: Non-Convex Optimization}
 \newcommand{\Instructor}{Arnav Ghosh}
 \newcommand{\SubmissionDate}{December 2026}
-\newcommand{\RepoURL}{https://github.com/Satyajeet-Das/TraffTiz}
 % -----------------------------------------------------------------------------
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \IfFileExists{microtype.sty}{\usepackage{microtype}}{}
-\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[a4paper,margin=17mm,top=19mm,bottom=21mm]{geometry}
+\setlength{\columnsep}{7mm}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array}
+\IfFileExists{flushend.sty}{\usepackage{flushend}}{}
 \usepackage{graphicx}
 \usepackage{caption}
 \usepackage{float}
@@ -28,14 +28,20 @@
 \pgfplotsset{compat=1.16}
 \usepackage[hidelinks]{hyperref}
 
-\linespread{1.07}
+\linespread{1.02}
 \captionsetup{font=small,labelfont=bf,skip=5pt}
 \setlist{itemsep=2pt,topsep=4pt,parsep=1pt}
 \setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
 \setlength{\intextsep}{10pt plus 2pt minus 2pt}
 \setlength{\parskip}{4pt plus 1pt}
 \setlength{\parindent}{0pt}
-\emergencystretch=2em
+\emergencystretch=2.5em
+\raggedbottom
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -65,11 +71,10 @@
 \centering
 \includegraphics[width=0.85\linewidth]{IIITR_Logo.png}\par
 \vspace{8mm}
-{\Large \Institution\par}
 \vfill
 {\color{black!70}\rule{\linewidth}{1.2pt}}\par
 \vspace{6mm}
-{\LARGE\bfseries Numerical Optimization of Traffic Signal\\[2mm] Green Times\par}
+{\LARGE\bfseries Adaptive Traffic Signal Control\\[2mm] through Numerical Optimization\par}
 \vspace{4mm}
 {\large The mathematics, the algorithms and a simulation study\\
 of a four-way intersection\par}
@@ -93,12 +98,11 @@ P.~Vijay Manikanta & CS23B1054\\
 \bottomrule
 \end{tabular}\par}
 \vfill
-{\large Source code: \url{\RepoURL}\par}
-\vspace{6mm}
 {\large \SubmissionDate\par}
 \end{titlepage}
 
 % =================================================================== abstract
+\onecolumn
 \section*{Abstract}
 A traffic light at a crossroads must share a fixed amount of green time between two directions. We choose this split once in every signal cycle by solving an optimization problem: make the predicted queues of waiting vehicles as small as possible. We show that the problem is convex, find when it has exactly one solution, and give the solution by a formula. We write eight optimization algorithms ourselves and compare them. On our real problem the exact methods all give the same green times; on a harder, badly conditioned version they behave very differently, as theory predicts.
 
@@ -106,7 +110,7 @@ We test the method in the SUMO traffic simulator. Our first version lost to a we
 
 \medskip
 {\setcounter{tocdepth}{1}\tableofcontents}
-\clearpage
+\twocolumn
 
 % =============================================================== introduction
 \section{Introduction}\label{sec:intro}
@@ -119,7 +123,7 @@ Signal timing has a long history, from Webster's formula for fixed-time signals 
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=0.6,>=Latex]
+\begin{tikzpicture}[scale=0.55,>=Latex,every node/.style={font=\small}]
   \fill[black!8] (-1,-4) rectangle (1,4);
   \fill[black!8] (-4,-1) rectangle (4,1);
   \draw[black!55] (-1,4)--(-1,1)--(-4,1) (1,4)--(1,1)--(4,1) (-1,-4)--(-1,-1)--(-4,-1) (1,-4)--(1,-1)--(4,-1);
@@ -171,12 +175,16 @@ In words: if a step takes us outside the allowed range, move back to the nearest
 \section{The Mathematical Model}\label{sec:model}
 \subsection{Predicting a queue}
 For phase $i$ (1 = North--South, 2 = East--West) let $q_i$ be the vehicles waiting now, $\lambda_i$ the arrival rate (vehicles per second) and $\mu_i$ the number of vehicles that can leave per second of green. Counting vehicles over one cycle:
-\[
-\text{signed queue}\;=\;\underbrace{q_i}_{\text{waiting now}}+\underbrace{\lambda_iC}_{\text{new arrivals}}-\underbrace{\mu_ig_i}_{\text{can leave during green}} .
-\]
+\begin{multline*}
+\text{signed queue}\;=\;\underbrace{q_i}_{\text{waiting now}}\\
+{}+\underbrace{\lambda_iC}_{\text{new arrivals}}-\underbrace{\mu_ig_i}_{\text{can leave during green}} .
+\end{multline*}
 A real queue cannot be negative, so with $\pos{a}=\max(0,a)$,
 \begin{equation}\label{eq:queue}
-Q_i(g_i)=\pos{a_i},\qquad a_i=q_i+\lambda_iC-\mu_ig_i=\mu_i(\alpha_i-g_i),\qquad \alpha_i=\frac{q_i+\lambda_iC}{\mu_i}.
+\begin{gathered}
+Q_i(g_i)=\pos{a_i},\qquad \alpha_i=\frac{q_i+\lambda_iC}{\mu_i},\\
+a_i=q_i+\lambda_iC-\mu_ig_i=\mu_i(\alpha_i-g_i).
+\end{gathered}
 \end{equation}
 Here $\alpha_i$ has a clear meaning: \emph{the green time needed to clear phase $i$ completely}. We assume arrivals and departures happen at constant rates and ignore exactly when, inside the cycle, a vehicle arrives.
 
@@ -191,14 +199,33 @@ J(g_1,g_2)=\underbrace{\sum_{i=1}^{2}w_i\,Q_i^2}_{\text{queues left over}}\;+\;\
 \end{itemize}
 The optimization problem is
 \begin{equation}\label{eq:P}\tag{P}
-\min_{g_1,g_2}\;J(g_1,g_2)\quad\text{subject to}\quad g_1+g_2=G,\qquad\gmin\le g_i\le\gmax .
+\begin{gathered}
+\min_{g_1,g_2}\;J(g_1,g_2)\quad\text{subject to}\\
+g_1+g_2=G,\qquad\gmin\le g_i\le\gmax .
+\end{gathered}
 \end{equation}
+
+\begin{figure*}[!tbp]
+\centering
+\begin{tikzpicture}[node distance=5mm,>=Latex,
+  box/.style={draw=black!60,rounded corners=2pt,align=center,minimum height=10mm,minimum width=22mm,font=\small}]
+  \node[box] (m) {1. Measure\\queues};
+  \node[box,right=of m] (e) {2. Estimate\\arrival rates};
+  \node[box,right=of e] (o) {3. Optimize\\the split};
+  \node[box,right=of o] (r) {4. Round\\and check};
+  \node[box,right=of r] (a) {5. Apply to\\the lights};
+  \draw[->] (m)--(e); \draw[->] (e)--(o); \draw[->] (o)--(r); \draw[->] (r)--(a);
+  \draw[->] (a.south)--++(0,-6mm)-|(m.south) node[pos=0.25,below,font=\scriptsize]{next cycle};
+\end{tikzpicture}
+\caption{The control loop, run once every $90$ seconds in the simulator.}\label{fig:loop}
+\end{figure*}
 
 \subsection{Symbols and values}
 \begin{table}[H]
 \centering\small
 \caption{Symbols, with the values used in the simulation and in the hand examples.}\label{tab:symbols}
-\begin{tabular}{llcc}
+\footnotesize
+\begin{tabular}{@{}l@{\hskip5pt}>{\raggedright\arraybackslash}p{0.39\columnwidth}@{\hskip4pt}c@{\hskip5pt}c@{}}
 \toprule
 Symbol & Meaning & Simulation & Examples\\
 \midrule
@@ -222,33 +249,20 @@ $J=18^2+4^2+0.1\,(0.2\cdot50^2+0.1\cdot50^2)=340+75=415$. Can another split do b
 % ============================================================ walk-through
 \section{The Whole Project in One Signal Cycle}\label{sec:walk}
 Before the theory, here is everything the program does, once per cycle, with numbers.
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[node distance=5mm,>=Latex,
-  box/.style={draw=black!60,rounded corners=2pt,align=center,minimum height=10mm,minimum width=22mm,font=\small}]
-  \node[box] (m) {1. Measure\\queues};
-  \node[box,right=of m] (e) {2. Estimate\\arrival rates};
-  \node[box,right=of e] (o) {3. Optimize\\the split};
-  \node[box,right=of o] (r) {4. Round\\and check};
-  \node[box,right=of r] (a) {5. Apply to\\the lights};
-  \draw[->] (m)--(e); \draw[->] (e)--(o); \draw[->] (o)--(r); \draw[->] (r)--(a);
-  \draw[->] (a.south)--++(0,-6mm)-|(m.south) node[pos=0.25,below,font=\scriptsize]{next cycle};
-\end{tikzpicture}
-\caption{The control loop, run once every $90$ seconds in the simulator.}\label{fig:loop}
-\end{figure}
-
 \paragraph{Step 1: measure.} Suppose the sensors report queues $q=(14,6)$ vehicles.
 
 \paragraph{Step 2: estimate arrival rates.} Count the vehicles that arrived during the last $\Delta t$ seconds and divide: $\hat\lambda=N/\Delta t$. With $\Delta t=360$ and counts $N=(101,36)$, $\hat\lambda\approx(0.28,\,0.10)$ vehicles per second.
 
 \paragraph{Step 3: optimize.} With $\mu=1860/3600=0.5167$, equation~\eqref{eq:queue} gives the green needed to clear each phase:
-\[
-\alpha_1=\frac{14+0.28\cdot90}{0.5167}=75.87\text{ s},\qquad\alpha_2=\frac{6+0.10\cdot90}{0.5167}=29.03\text{ s}.
-\]
+\begin{align*}
+\alpha_1&=\frac{14+0.28\cdot90}{0.5167}=75.87\text{ s},\\
+\alpha_2&=\frac{6+0.10\cdot90}{0.5167}=29.03\text{ s}.
+\end{align*}
 Since $\alpha_1+\alpha_2\approx104.9>78$, \emph{both queues cannot be cleared}. With $\beta=0$ (the value used by our final controller), the best split leaves equal queues (Section~\ref{sec:exact} shows why):
-\[
-g_1^\star=\frac{\alpha_1+G-\alpha_2}{2}=\frac{75.87+78-29.03}{2}=62.42,\qquad g_2^\star=15.58,\qquad Q_1^\star=Q_2^\star=6.95 .
-\]
+\begin{gather*}
+g_1^\star=\frac{\alpha_1+G-\alpha_2}{2}=\frac{75.87+78-29.03}{2}=62.42,\\
+g_2^\star=15.58,\qquad Q_1^\star=Q_2^\star=6.95 .
+\end{gather*}
 \paragraph{Step 4: round and check.} Signals use whole seconds. Compare the two neighbours: $J(62)=7.17^2+6.73^2=96.70$ and $J(63)=6.65^2+7.25^2=96.78$. So the plan is $(62,16)$. For comparison, the equal split $(39,39)$ costs $J=362.9$. The plan is then checked: whole numbers, within $[10,70]$, adding to $78$, and computed within $0.1$\,s. If any check fails, the equal split is used instead.
 
 \paragraph{Step 5: apply.} Drivers lose about one second when starting, so the lights show one second more than planned: North--South green $63$\,s, yellow $3$\,s, all-red $2$\,s, then East--West green $17$\,s, yellow $3$\,s, all-red $2$\,s, a total of $90$\,s. A plan is never changed in the middle of a cycle.
@@ -277,12 +291,16 @@ Each $a_i$ is a linear (affine) function of $g_i$. A convex function of an affin
 
 \subsection{Reducing to one variable}
 Because $g_2=G-g_1$, write $g=g_1$ and $\varphi(g)=J(g,G-g)$. The limits on both greens become one interval:
-\[
-\ell=\max(\gmin,\;G-\gmax)\;\le\; g\;\le\; u=\min(\gmax,\;G-\gmin).
-\]
+\begin{gather*}
+\ell\le g\le u,\\
+\ell=\max(\gmin,\,G-\gmax),\quad u=\min(\gmax,\,G-\gmin).
+\end{gather*}
 Such a $g$ exists exactly when $2\gmin\le G\le2\gmax$ (given $\gmin\le\gmax$). Put $k_i=w_i\mu_i^2$. Since $w_i\mu_iQ_i=k_i\pos{\alpha_i-g_i}$,
 \begin{equation}\label{eq:dphi}
-\varphi'(g)=-2k_1\pos{\alpha_1-g}+2k_2\pos{\alpha_2-G+g}-2\beta\lambda_1(C-g)+2\beta\lambda_2(C-G+g).
+\begin{aligned}
+\varphi'(g)={}&-2k_1\pos{\alpha_1-g}+2k_2\pos{\alpha_2-G+g}\\
+&-2\beta\lambda_1(C-g)+2\beta\lambda_2(C-G+g).
+\end{aligned}
 \end{equation}
 \inwords{$\varphi'$ is made of straight-line pieces that join continuously and never go down. It bends only where a queue becomes empty, at $g=\alpha_1$ and $g=G-\alpha_2$.}
 
@@ -319,9 +337,10 @@ For a convex function on an interval (with $\ell<u$) there are three cases. Insi
 \inwords{``A downhill step, pushed back into the allowed range, goes nowhere.'' So the algorithms stop when $\abs{g-P(g-\varphi'(g))}$ is tiny. Testing $\varphi'(g)=0$ would be wrong when the optimum is at a limit.}
 
 \paragraph{KKT conditions.} The same facts can be written with multipliers: $\nu$ for $g_1+g_2=G$ and $\eta_i,\zeta_i\ge0$ for the lower and upper limits,
-\[
-\frac{\partial J}{\partial g_i}+\nu-\eta_i+\zeta_i=0,\qquad\eta_i(\gmin-g_i)=0,\qquad\zeta_i(g_i-\gmax)=0,
-\]
+\begin{gather*}
+\frac{\partial J}{\partial g_i}+\nu-\eta_i+\zeta_i=0,\\
+\eta_i(\gmin-g_i)=0,\qquad\zeta_i(g_i-\gmax)=0,
+\end{gather*}
 together with the constraints. For a convex problem with linear constraints these conditions are necessary and sufficient \cite{boyd2004}. The last two equations (\emph{complementary slackness}) say that a multiplier can be non-zero only if its limit is reached.
 
 \begin{proposition}[Meaning of $\nu$]\label{prop:shadow}
@@ -336,7 +355,7 @@ $V(G)=J(x,G-x)$ at the best $x=x(G)$, which is unique and depends continuously o
 \begin{proposition}\label{prop:closed}
 Let $m>0$ and let $\hat g$ be the zero of~\eqref{eq:dphi} on the whole line. Let $I_i=1$ if phase $i$'s queue is non-empty at $\hat g$ and $I_i=0$ otherwise. Then $g^\star=P(\hat g)$ and
 \begin{equation}\label{eq:closed}
-\hat g=\frac{k_1I_1\alpha_1+k_2I_2(G-\alpha_2)+\beta\lambda_1C-\beta\lambda_2(C-G)}{k_1I_1+k_2I_2+\beta(\lambda_1+\lambda_2)}.
+\hat g=\frac{\begin{multlined}[b]k_1I_1\alpha_1+k_2I_2(G-\alpha_2)\\[-2pt]{}+\beta\lambda_1C-\beta\lambda_2(C-G)\end{multlined}}{k_1I_1+k_2I_2+\beta(\lambda_1+\lambda_2)}.
 \end{equation}
 \end{proposition}
 \begin{proof}
@@ -359,7 +378,7 @@ Let $q=(40,10)$. At the upper limit $g=70$ the queues are $(23,14)$ and $\varphi
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=0.47\linewidth,height=48mm,xlabel={$g$ (s)},ylabel={$\varphi(g)$},
+\begin{axis}[width=\columnwidth,height=46mm,xlabel={$g$ (s)},ylabel={$\varphi(g)$},
   domain=10:70,samples=121,title={Cost},legend pos=north east,legend style={font=\scriptsize,draw=none},
   tick label style={font=\scriptsize},label style={font=\small},grid=major,grid style={black!10}]
 \addplot[thick,blue!70!black] {max(0,58-0.5*x)^2+max(0,-21+0.5*x)^2+0.02*(90-x)^2+0.01*(10+x)^2};
@@ -368,9 +387,9 @@ Let $q=(40,10)$. At the upper limit $g=70$ the queues are $(23,14)$ and $\varphi
 \addlegendentry{$q=(20,15)$}
 \addplot[only marks,mark=*,black] coordinates {(70,797) (54.1509,308.868)};
 \end{axis}
-\end{tikzpicture}\hfill
+\end{tikzpicture}\\[2mm]
 \begin{tikzpicture}
-\begin{axis}[width=0.47\linewidth,height=48mm,xlabel={$g$ (s)},ylabel={$\varphi'(g)$},
+\begin{axis}[width=\columnwidth,height=46mm,xlabel={$g$ (s)},ylabel={$\varphi'(g)$},
   domain=10:70,samples=121,title={Slope},tick label style={font=\scriptsize},label style={font=\small},
   grid=major,grid style={black!10}]
 \addplot[thick,blue!70!black] {-max(0,58-0.5*x)+max(0,-21+0.5*x)-0.04*(90-x)+0.02*(10+x)};
@@ -388,7 +407,8 @@ All eight are written by us; no library optimizer is used. Each starts from a po
 \begin{table}[H]
 \centering\small
 \caption{The idea behind each method.}\label{tab:methods}
-\begin{tabular}{ll}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.62\columnwidth}@{}}
 \toprule
 Method & Idea\\
 \midrule
@@ -419,6 +439,7 @@ $\abs{g_{k+1}-g^\star}\le\abs{(g_k-g^\star)-t\,s\,(g_k-g^\star)}=\abs{1-ts}\,\ab
 \begin{table}[H]
 \centering\small
 \caption{Example~\ref{ex:B} from $g_0=40$. Gradient descent ($t=0.5$) multiplies the error by $1-0.5\times1.06=0.47$ each step; Newton needs one step.}\label{tab:iter}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{cccc@{\qquad}cc}
 \toprule
  & \multicolumn{3}{c}{Gradient descent} & \multicolumn{2}{c}{Newton}\\
@@ -429,7 +450,7 @@ $k$ & $g_k$ & $\varphi'(g_k)$ & error & $g_k$ & error\\
 2 & 51.025 & $-3.314$ & 3.126 & & \\
 3 & 52.682 & $-1.557$ & 1.469 & & \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \paragraph{Without convexity.} For non-convex functions we can no longer promise a minimum, only a nearly flat point.
@@ -485,9 +506,10 @@ Let $V=I-\rho_ks_ky_k^{\top}$. Then $v^{\top}H_{k+1}v=(V^{\top}v)^{\top}H_k(V^{\
 
 \subsection{Conjugate gradient}
 The Polak--Ribi\`ere method \cite{polak1969} sets $d_0=-r_0$ with $r_k=\nabla f(x_k)$, then
-\[
-b_{k+1}=\max\Bigl\{0,\frac{r_{k+1}^{\top}(r_{k+1}-r_k)}{r_k^{\top}r_k}\Bigr\},\qquad d_{k+1}=-r_{k+1}+b_{k+1}d_k,
-\]
+\begin{gather*}
+b_{k+1}=\max\Bigl\{0,\frac{r_{k+1}^{\top}(r_{k+1}-r_k)}{r_k^{\top}r_k}\Bigr\},\\
+d_{k+1}=-r_{k+1}+b_{k+1}d_k,
+\end{gather*}
 searching exactly along each $d_k$ and restarting every $n$ steps or when a limit is hit. On a convex quadratic in $n$ variables without limits it finishes in at most $n$ steps \cite{nocedal2006}.
 
 \subsection{Subgradient method}
@@ -532,6 +554,18 @@ For every outcome the expression is convex, and an average of convex functions i
 \end{proof}
 Because $h$ is smooth and its derivative grows only linearly, the sampled gradient is an \emph{unbiased} estimate of $\nabla F$. The best split for $F$ can differ from that for $J$, mainly when a queue is close to empty.
 
+\begin{table*}[!tbp]
+\centering
+\caption{Test 1: the one-variable problem on recorded states. Times depend on the computer.}\label{tab:t1}
+\footnotesize\generated{t1}
+\end{table*}
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=0.86\textwidth]{generated/convergence.pdf}
+\caption{How fast the gap to the true minimum shrinks (median over $100$ states, logarithmic axes).}\label{fig:conv}
+\end{figure*}
+
 \subsection{Two variables with a penalty}
 Instead of forcing $g_1+g_2=G$, penalize breaking it, with $r=g_1+g_2-G$:
 \[
@@ -552,29 +586,19 @@ The eigenvalues $\lambda_\pm$ have sum $d_1+d_2+2\rho$ and product $d_1d_2+\rho(
 
 \subsection{Test 1: our real problem}
 We recorded $1380$ traffic states from the simulation and solved each with every method, starting from an equal split, with no time limit. ``Optimal plan'' means the rounded whole-second answer is the best possible.
-\begin{table}[H]
-\centering
-\caption{Test 1: the one-variable problem on recorded states. Times depend on the computer.}\label{tab:t1}
-\footnotesize\generated{t1}
-\end{table}
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.95\linewidth]{generated/convergence.pdf}
-\caption{How fast the gap to the true minimum shrinks (median over $100$ states, logarithmic axes).}\label{fig:conv}
-\end{figure}
 \textbf{Reading the results.} Every exact method finds an optimal plan in every state, so \textbf{they all give the same traffic signal}. Newton, BFGS and conjugate gradient usually need one step, because the function is a parabola on each piece. Gradient descent with $t=1/L_\varphi$ also needs one step when both queues stay non-empty, and more otherwise. Momentum is slowest of the smooth methods, as Proposition~\ref{prop:momentum} suggests. SGD solves the random version and never meets an exact stopping test; in $100$ steps it found the optimal plan in $89$ of $100$ states.
 
 \subsection{Test 2: a badly conditioned version}
 \begin{table}[H]
 \centering
 \caption{Test 2: median number of steps for the penalty problem ($200$ states, at most $20\,000$ steps).}\label{tab:t2}
-\small\generated{t2}
+\small\setlength{\tabcolsep}{4pt}\generated{t2}
 \end{table}
-\begin{figure}[H]
+\begin{figure*}[!tbp]
 \centering
-\includegraphics[width=0.8\linewidth]{generated/conditioning.pdf}
+\includegraphics[width=0.68\textwidth]{generated/conditioning.pdf}
 \caption{Steps needed as the penalty $\rho$ grows (logarithmic axes).}\label{fig:cond}
-\end{figure}
+\end{figure*}
 Now the methods separate. Gradient descent and projected gradient need about ten times more steps when $\rho$ grows from $10$ to $100$, matching $\kappa\approx4\rho/(d_1+d_2)$. Momentum barely changes. Methods using curvature (Newton, BFGS, conjugate gradient) need only a few steps. A small $\rho$ is quicker but breaks the budget badly.
 
 \subsection{Test 3: standard test functions}
@@ -582,7 +606,8 @@ We use random convex quadratics, and \emph{Rosenbrock's function} \cite{rosenbro
 \begin{table}[H]
 \centering
 \caption{Test 3: median number of steps. Quadratics: $20$ random problems with $10$ variables.}\label{tab:t3}
-\small\generated{t3}
+\small\setlength{\tabcolsep}{2.5pt}%
+\resizebox{\columnwidth}{!}{\generated{t3}}
 \end{table}
 On the quadratics Newton needs $1$ step and BFGS and conjugate gradient need $10$ (the number of variables), as theory says. On the non-convex Rosenbrock function curvature matters enormously: Newton, BFGS and conjugate gradient need tens of steps, projected gradient more than ten thousand. Gradient descent and momentum were not run on it, since their fixed step needs a global $L$, which this function does not have. These small problems say nothing about large-scale behaviour.
 
@@ -593,6 +618,8 @@ We use SUMO, a vehicle-by-vehicle traffic simulator \cite{lopez2018}, controlled
 \begin{table}[H]
 \centering\small
 \caption{Traffic scenarios (arrival rate per road, vehicles per second). $Y=\sum_i\lambda_i/\mu_i$ is the fraction of time needed as green.}\label{tab:scen}
+\setlength{\tabcolsep}{2.5pt}%
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccc}
 \toprule
 Scenario & North--South & East--West & $Y$\\
@@ -604,7 +631,7 @@ NS dominant & 0.28 & 0.10 & 0.74\\
 EW dominant & 0.10 & 0.28 & 0.74\\
 Changing & \multicolumn{2}{c}{NS dominant first, then EW dominant} & 0.74\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{Measuring the discharge rate}
@@ -612,7 +639,7 @@ We kept one road full and counted vehicles leaving for greens of $15$ to $55$ se
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=0.55\linewidth,height=46mm,xlabel={Displayed green (s)},ylabel={Vehicles per cycle},
+\begin{axis}[width=0.95\columnwidth,height=46mm,xlabel={Displayed green (s)},ylabel={Vehicles per cycle},
   grid=major,grid style={black!10},tick label style={font=\scriptsize},label style={font=\small},
   legend pos=north west,legend style={font=\scriptsize,draw=none}]
 \addplot[only marks,mark=*,blue!70!black] coordinates {(15,7.10) (25,12.53) (35,17.75) (45,22.73) (55,27.87)};
@@ -647,7 +674,8 @@ A queue is the number of stopped vehicles on a road, plus any waiting to get ont
 \begin{table}[H]
 \centering\small
 \caption{Experiment 1: average waiting per vehicle in seconds ($\pm$ half-width of the $95\%$ interval); lower is better, best in bold.}\label{tab:e1}
-\generated{wait_m9}
+\setlength{\tabcolsep}{2.5pt}%
+\resizebox{\columnwidth}{!}{\generated{wait_m9}}
 \end{table}
 All $480$ runs were valid, and the solver converged at every decision in the measured period. Yet our controller lost to the calibrated fixed signal in four of six scenarios. It beat the queue-based rule in five, and was far ahead of the fixed signals when traffic changed. Since the solver was working, we examined its \emph{inputs}.
 
@@ -662,43 +690,44 @@ For $\lambda=0.12$ this predicts about $6$ and $0.6$ vehicles, although the two 
 \begin{table}[H]
 \centering\small
 \caption{Our controller in Experiment 2: average queue used and average green given, written as North--South / East--West.}\label{tab:queues}
-\generated{queues}
+\setlength{\tabcolsep}{2.5pt}%
+\resizebox{\columnwidth}{!}{\generated{queues}}
 \end{table}
-\begin{figure}[H]
+\begin{figure*}[!tbp]
 \centering
-\includegraphics[width=0.95\linewidth]{generated/timeseries.pdf}
+\includegraphics[width=0.9\textwidth]{generated/timeseries.pdf}
 \caption{One run with identical high traffic, before and after the correction. The grey part is the warm-up.}\label{fig:ts}
-\end{figure}
+\end{figure*}
 
 Because we found this by looking at results, we tested it on \emph{new} traffic, with the old version run beside the new one, and added the actuated signal.
 
 \subsection{Experiment 2}
-\begin{table}[H]
+\begin{table*}[!tbp]
 \centering
 \caption{Experiment 2: average waiting per vehicle (s), lower is better. CS: cycle-start, OG: own-green; Adap.: our controller; QP: queue-based.}\label{tab:e2}
-\resizebox{\linewidth}{!}{\generated{wait_m9b}}
-\end{table}
-\begin{figure}[H]
+\resizebox{0.96\textwidth}{!}{\generated{wait_m9b}}
+\end{table*}
+\begin{figure*}[!tbp]
 \centering
-\includegraphics[width=0.92\linewidth]{generated/paired_m9b.pdf}
+\includegraphics[width=0.86\textwidth]{generated/paired_m9b.pdf}
 \caption{Corrected controller minus each other controller. Points left of zero mean ours waited less; hollow points mean no clear difference.}\label{fig:paired}
-\end{figure}
-\begin{table}[H]
+\end{figure*}
+\begin{table*}[!tbp]
 \centering\small
 \caption{In how many of the six scenarios the corrected controller is clearly better or worse.}\label{tab:tally}
 \generated{tally_m9b}
-\end{table}
+\end{table*}
 The corrected controller is clearly better than the original in four scenarios and clearly worse in one (East--West dominant, by under $1$\,s). It beats the queue-based rule, with either measurement, in all six. It is not clearly different from the calibrated fixed signal in five, and far better when traffic changes, \emph{without being told the demand}. The actuated signal beats it in all six. All $840$ runs were valid, with no collisions, and seven repeated runs gave the same measurements.
 
 \textbf{Light traffic.} Tuning chose $\beta=0$. By Proposition~\ref{prop:flat}(a), if both queues can be cleared, the equal split is already optimal and is returned. That is why, in low traffic, our controller's waiting time equals that of the equal-split signal.
 
 \subsection{Was it really the measurement?}
 The corrected controller also had newly tuned settings (old: $\beta=1.6$, window $90$\,s; new: $\beta=0$, window $360$\,s). To separate the two changes we ran all four combinations on the same traffic ($240$ extra runs). This was done after seeing the results, and nothing was chosen with it.
-\begin{table}[H]
+\begin{table*}[!tbp]
 \centering\small
 \caption{Average waiting (s) for all four combinations, and the effect $\Delta$ of changing CS to OG (negative is good). $\dagger$: not clear.}\label{tab:abl}
 \generated{ablation}
-\end{table}
+\end{table*}
 In high, North--South dominant and changing traffic, the new measurement lowers waiting a lot \emph{with either settings}, while changing only the settings makes three scenarios worse. So the large gains come from the measurement. The two changes do interact: in East--West dominant traffic the new measurement hurts with the old settings and helps with the new ones.
 
 \subsection{Other observations}
@@ -748,24 +777,6 @@ Splitting green time can be written as a small convex problem that is smooth, ha
 \bibitem{webster1958} F.~V.~Webster, \emph{Traffic Signal Settings}, Road Research Technical Paper No.~39, HMSO, London, 1958.
 \bibitem{wilcoxon1945} F.~Wilcoxon, Individual comparisons by ranking methods, \emph{Biometrics Bulletin} \textbf{1} (1945), 80--83.
 \end{thebibliography}
-}
-
-\appendix
-\section{Reproducing the Work}\label{app:repro}
-The complete source code, configuration files and result tables are available at \url{\RepoURL}.
-
-Software: Python 3.12.1, NumPy 2.2.6, pandas 2.2.3, SciPy 1.15.1, Matplotlib 3.10.0, SUMO 1.28.0. The code has $670$ unit tests and $60$ tests that run the simulator. The main waiting-time, delay and throughput results and the paired statistics were also recomputed independently from the simulator's raw trip records, with no mismatch.
-{\footnotesize
-\begin{verbatim}
-pip install -e ".[dev,sim,eval]"
-python verification/m1_checks.py        # 135 checks of the mathematics
-python report/check_claims.py           # checks of further statements
-pytest ; pytest -m sumo                 # unit and simulator tests
-python scripts/reproduce_headline.py    # one headline result
-python -m optitraffic.experiments --stage all      # Experiment 2
-python scripts/ablation.py              # the four combinations
-python scripts/demo.py                  # watch the signals in the simulator
-\end{verbatim}
 }
 
 \end{document}
