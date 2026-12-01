@@ -1,60 +1,48 @@
-% OptiTraffic: academic report.
+% OptiTraffic: project report.
 % Build:  python report/make_assets.py   then   latexmk -pdf main.tex   (inside report/)
-\documentclass[11pt,a4paper,oneside]{report}
+\documentclass[11pt,a4paper]{article}
 
-% ---------------------------------------------------------------- your details
-\newcommand{\StudentName}{[Your Name]}
-\newcommand{\StudentID}{[Roll / Registration Number]}
-\newcommand{\Programme}{[Programme and Semester]}
-\newcommand{\CourseName}{[Course Code and Title]}
-\newcommand{\Supervisor}{[Supervisor's Name]}
-\newcommand{\Department}{[Department of Mathematics]}
-\newcommand{\Institution}{[Institution Name]}
-\newcommand{\SubmissionDate}{[Month Year]}
+% ---------------------------------------------------------------- cover details
+\newcommand{\Institution}{Indian Institute of Information Technology Raichur}
+\newcommand{\CourseName}{MA402: Non-Convex Optimization}
+\newcommand{\Instructor}{Arnav Ghosh}
+\newcommand{\SubmissionDate}{December 2026}
+\newcommand{\RepoURL}{https://github.com/Satyajeet-Das/TraffTiz}
 % -----------------------------------------------------------------------------
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \IfFileExists{microtype.sty}{\usepackage{microtype}}{}
-\usepackage[a4paper,left=30mm,right=25mm,top=27mm,bottom=27mm]{geometry}
+\usepackage[a4paper,margin=23mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,longtable,array}
+\usepackage{booktabs,array}
 \usepackage{graphicx}
 \usepackage{caption}
 \usepackage{float}
 \usepackage{enumitem}
 \usepackage{xcolor}
-\usepackage{algorithm}
-\usepackage{algpseudocode}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.16}
 \usepackage[hidelinks]{hyperref}
 
-\linespread{1.22}
-\captionsetup{font=small,labelfont=bf}
-% Running heads, if the package is available.
-\IfFileExists{fancyhdr.sty}{%
-  \usepackage{fancyhdr}
-  \setlength{\headheight}{14pt}
-  \pagestyle{fancy}
-  \fancyhf{}
-  \fancyhead[L]{\small\nouppercase{\leftmark}}
-  \fancyfoot[C]{\small\thepage}
-  \renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter.\ #1}{}}
-}{}
+\linespread{1.07}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=1pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
 \emergencystretch=2em
 
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
-\newtheorem{assumption}[theorem]{Assumption}
 \newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -68,118 +56,69 @@
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\generated}[1]{\input{generated/#1}}
-\newcommand{\widetab}[1]{\resizebox{\linewidth}{!}{\generated{#1}}}
-
-% Compact chapter headings.
-\makeatletter
-\def\@makechapterhead#1{%
-  {\parindent\z@\raggedright\normalfont
-    \ifnum\c@secnumdepth>\m@ne
-      \large\scshape \@chapapp\space\thechapter\par\nobreak\vskip 4pt
-    \fi
-    \interlinepenalty\@M
-    \LARGE\bfseries #1\par\nobreak
-    \vskip 6pt\hrule height 0.8pt\vskip 18pt}}
-\def\@makeschapterhead#1{%
-  {\parindent\z@\raggedright\normalfont
-    \interlinepenalty\@M
-    \LARGE\bfseries #1\par\nobreak
-    \vskip 6pt\hrule height 0.8pt\vskip 18pt}}
-\makeatother
+\newcommand{\inwords}[1]{\par\smallskip\textbf{In words.} #1\par}
 
 \begin{document}
 
 % ================================================================= title page
 \begin{titlepage}
 \centering
-\vspace*{8mm}
-{\large \Institution\par}
-\vspace{1mm}
-{\large \Department\par}
+\vspace*{10mm}
+{\Large \Institution\par}
 \vfill
 {\color{black!70}\rule{\linewidth}{1.2pt}}\par
 \vspace{6mm}
 {\LARGE\bfseries Numerical Optimization of Traffic Signal\\[2mm] Green Times\par}
 \vspace{4mm}
-{\large Convex analysis, algorithms and a simulation study\\
+{\large The mathematics, the algorithms and a simulation study\\
 of a four-way intersection\par}
 \vspace{6mm}
 {\color{black!70}\rule{\linewidth}{1.2pt}}\par
 \vfill
-{\large A project report submitted for\\[1mm] \textbf{\CourseName}\par}
+{\large A team project report for\\[2mm] \textbf{\CourseName}\par}
+\vspace{8mm}
+{\large Course instructor: \textbf{\Instructor}\par}
 \vfill
-\begin{tabular}{rl}
-Submitted by: & \textbf{\StudentName}\\
- & \StudentID\\
- & \Programme\\[3mm]
-Supervisor: & \textbf{\Supervisor}
-\end{tabular}
+{\large\bfseries Team members\par}
+\vspace{4mm}
+{\large
+\begin{tabular}{ll}
+\toprule
+Name & Roll number\\
+\midrule
+Satyajeet Das & CS23B1063\\
+Varshini Sadu & CS23B1061\\
+P.~Vijay Manikanta & CS23B1054\\
+\bottomrule
+\end{tabular}\par}
 \vfill
+{\large Source code: \url{\RepoURL}\par}
+\vspace{6mm}
 {\large \SubmissionDate\par}
 \end{titlepage}
 
-\pagenumbering{roman}
-
 % =================================================================== abstract
-\chapter*{Abstract}
-\addcontentsline{toc}{chapter}{Abstract}
-At a signalized intersection with two conflicting phases, a fixed budget of green time must be divided once in every signal cycle. We pose this as the minimization of a convex objective in the predicted residual queues, subject to one linear equality and box constraints. The queue penalty $\pos{a}^2$ makes the objective continuously differentiable but not twice differentiable. We prove convexity, characterize existence and uniqueness (including the degenerate case in which the set of minimizers is an interval), derive the minimizer in closed form on each smooth piece, and interpret the Karush--Kuhn--Tucker multiplier as the marginal value of green time.
+\section*{Abstract}
+A traffic light at a crossroads must share a fixed amount of green time between two directions. We choose this split once in every signal cycle by solving an optimization problem: make the predicted queues of waiting vehicles as small as possible. We show that the problem is convex, find when it has exactly one solution, and give the solution by a formula. We write eight optimization algorithms ourselves and compare them. On our real problem the exact methods all give the same green times; on a harder, badly conditioned version they behave very differently, as theory predicts.
 
-Eight iterative methods are implemented from first principles: gradient descent, projected gradient, heavy-ball momentum, stochastic gradient descent, Newton, BFGS, nonlinear conjugate gradient and the subgradient method. On $1380$ traffic states recorded in simulation, every deterministic method recovers an optimal integer signal plan, so the control problem does not discriminate between them in outcome. A penalty reformulation, whose condition number we show to grow as $4\rho/(d_1+d_2)$, does discriminate: first-order iteration counts grow in proportion to the penalty parameter $\rho$, while methods using curvature need only a few steps.
-
-The controller is evaluated in the SUMO microscopic simulator against fixed-time, queue-proportional and actuated signals, on paired random traffic with multiplicity-corrected tests. A first experiment showed it losing to a demand-calibrated fixed signal in four of six scenarios. We trace this to a systematic bias in the instant at which queues were measured. After correction, and on new traffic, the controller is not distinguishably different from the calibrated signal in five scenarios without knowing the demand, is far better when demand changes, and outperforms queue-proportional control in all six; an actuated signal remains better in all six. All conclusions concern the simulation only.
+We test the method in the SUMO traffic simulator. Our first version lost to a well-chosen fixed timer in four of six traffic situations. We found a reason: the queues were measured at an unfair moment. After correcting this, and testing on new traffic, our controller is not clearly different from the best fixed timer in five situations, far better when traffic changes, and better than a simple queue-based rule in all six. A standard sensor-based (actuated) signal is still better than ours. All results are from simulation only.
 
 \medskip
-\noindent\textbf{Keywords:} convex optimization, piecewise-quadratic functions, KKT conditions, projected gradient, quasi-Newton methods, subgradient methods, stochastic approximation, traffic signal control, simulation.
-
-\tableofcontents
-\listoffigures
-\listoftables
-
-% =================================================================== notation
-\chapter*{Notation}
-\addcontentsline{toc}{chapter}{Notation}
-Index $i=1$ denotes the North--South phase and $i=2$ the East--West phase.
-\begin{center}
-\begin{tabular}{lll}
-\toprule
-Symbol & Meaning & Unit\\
-\midrule
-$g_i$ & effective green time of phase $i$ (decision variable) & s\\
-$C$, $L$ & cycle length and lost time per cycle & s\\
-$G=C-L$ & green budget & s\\
-$\gmin,\gmax$ & bounds on each green time & s\\
-$q_i$ & queue used for the decision & veh\\
-$\lambda_i$ & arrival rate & veh/s\\
-$s_i$, $\mu_i=s_i/3600$ & saturation flow and discharge rate & veh/h, veh/s\\
-$a_i$, $Q_i=\pos{a_i}$ & signed and predicted residual queue & veh\\
-$\alpha_i=(q_i+\lambda_iC)/\mu_i$ & green time needed to clear phase $i$ & s\\
-$w_i$, $\beta$ & queue weight and red-time weight & --, veh/s\\
-$k_i=w_i\mu_i^2$ & curvature coefficient of phase $i$ & \\
-$J$, $\Jns$, $F$ & smooth, nonsmooth and expected objectives & \\
-$\varphi(g)=J(g,G-g)$ & reduced objective & \\
-$[\ell,u]$ & feasible interval of $g=g_1$ & s\\
-$m$, $L_\varphi$ & strong-convexity and Lipschitz constants of $\varphi$ & \\
-$P$ & Euclidean projection onto the feasible set & \\
-$\nu$ & multiplier of the budget constraint & \\
-$\rho$ & penalty parameter & \\
-\bottomrule
-\end{tabular}
-\end{center}
-CS and OG abbreviate the two measurement rules of Chapter~\ref{ch:results}: queues read at the \emph{cycle start}, or before each phase's \emph{own green}.
-
+{\setcounter{tocdepth}{1}\tableofcontents}
 \clearpage
-\pagenumbering{arabic}
 
 % =============================================================== introduction
-\chapter{Introduction}\label{ch:intro}
-\section{Motivation}
-A fixed-time traffic signal allots the same green time to a road whether forty vehicles are waiting on it or ten. Adaptive signal control instead chooses timings from measurements. The subject has a long history, from Webster's delay-based formula for fixed-time settings \cite{webster1958} to network-level strategies surveyed in \cite{papageorgiou2003} and feedback policies such as max-pressure control \cite{varaiya2013}. This project does not propose a competitor to these. It uses the simplest non-trivial instance of the problem as a setting in which a complete chain---model, analysis, algorithms, implementation and statistical evaluation---can be examined carefully.
+\section{Introduction}\label{sec:intro}
+\subsection{The problem}
+A fixed-time signal gives each road the same green time whether 40 vehicles are waiting there or 10. Our question is:
+\begin{quote}
+\emph{If we know how many vehicles are waiting and how fast new ones arrive, how should we split the green time in the next cycle?}
+\end{quote}
+Signal timing has a long history, from Webster's formula for fixed-time signals \cite{webster1958} to large control systems \cite{papageorgiou2003} and rules such as max-pressure control \cite{varaiya2013}. We do not try to compete with these. We study a simple but interesting case, so that every step from mathematics to experiment can be understood and checked.
 
-\section{Problem statement}
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=0.82,>=Latex]
+\begin{tikzpicture}[scale=0.6,>=Latex]
   \fill[black!8] (-1,-4) rectangle (1,4);
   \fill[black!8] (-4,-1) rectangle (4,1);
   \draw[black!55] (-1,4)--(-1,1)--(-4,1) (1,4)--(1,1)--(4,1) (-1,-4)--(-1,-1)--(-4,-1) (1,-4)--(1,-1)--(4,-1);
@@ -188,664 +127,611 @@ A fixed-time traffic signal allots the same green time to a road whether forty v
   \draw[->,very thick,blue!70!black] (0.5,-3.6)--(0.5,-1.3);
   \draw[->,very thick,orange!85!black] (-3.6,-0.5)--(-1.3,-0.5);
   \draw[->,very thick,orange!85!black] (3.6,0.5)--(1.3,0.5);
-  \node at (0,4.35) {N}; \node at (0,-4.35) {S}; \node at (-4.35,0) {W}; \node at (4.35,0) {E};
-  \node[align=left,anchor=west,text=blue!70!black] at (1.5,2.8) {Phase 1: North--South\\green $g_1$};
-  \node[align=left,anchor=west,text=orange!85!black] at (1.5,-2.8) {Phase 2: East--West\\green $g_2=G-g_1$};
+  \node at (0,4.45) {N}; \node at (0,-4.45) {S}; \node at (-4.45,0) {W}; \node at (4.45,0) {E};
+  \node[align=left,anchor=west,text=blue!70!black] at (1.6,2.8) {Phase 1: North--South\\green time $g_1$};
+  \node[align=left,anchor=west,text=orange!85!black] at (1.6,-2.8) {Phase 2: East--West\\green time $g_2$};
 \end{tikzpicture}
-\caption[The intersection and its two phases]{The intersection: one lane per approach, through movements only, two non-conflicting phases.}
-\label{fig:intersection}
+\caption{The intersection. Vehicles go straight only. The two phases take turns.}\label{fig:intersection}
 \end{figure}
 
-Once in each cycle, given the queues and arrival rates, choose $(g_1,g_2)$ to minimize a cost of the predicted queues subject to $g_1+g_2=G$ and $\gmin\le g_i\le\gmax$. The decision is applied at the next cycle boundary (Figure~\ref{fig:intersection}).
+One \emph{cycle} is: North--South green, yellow, all-red; East--West green, yellow, all-red. It lasts $C$ seconds. Some time $L$ is lost to yellow, all-red and drivers starting up, so only $G=C-L$ seconds can be used. Therefore $g_1+g_2=G$.
 
-\section{Objectives and contributions}
+\subsection{What we did}
 \begin{enumerate}[label=(\roman*)]
-  \item A precise mathematical formulation with a complete analysis of convexity, smoothness, solution sets and optimality conditions (Chapter~\ref{ch:analysis}).
-  \item Hand-written implementations of eight optimization methods, with convergence arguments adapted to the problem and a comparison on three families of test problems (Chapters~\ref{ch:algorithms}--\ref{ch:numerics}).
-  \item A reproducible simulation study with a safety layer, baselines, paired statistics and complete accounting of every run (Chapters~\ref{ch:system}--\ref{ch:results}).
-  \item A diagnosis of why a correctly solved model nevertheless performed poorly, a correction tested on unseen traffic, and a factorial follow-up isolating its effect (Chapter~\ref{ch:results}).
+  \item Built a mathematical model and analysed it (Sections~\ref{sec:model}--\ref{sec:analysis}).
+  \item Wrote eight optimization algorithms from scratch and compared them (Sections~\ref{sec:algorithms}--\ref{sec:numerics}).
+  \item Built a simulation with safe signal control and several rival controllers (Section~\ref{sec:system}).
+  \item Found why the first version performed poorly, corrected it, and tested the correction on new traffic (Section~\ref{sec:results}).
 \end{enumerate}
 
-\section{Organisation}
-Chapter~\ref{ch:model} states the model; Chapter~\ref{ch:analysis} analyses it. Chapter~\ref{ch:algorithms} presents the algorithms and Chapter~\ref{ch:numerics} the numerical experiments on them. Chapters~\ref{ch:system} and~\ref{ch:design} describe the simulation and the experimental design, Chapter~\ref{ch:results} the traffic results, and Chapter~\ref{ch:conclusion} discusses limitations and concludes.
+\subsection{Relation to non-convex optimization}
+Our control problem is \emph{convex}, and we prove it. This is useful for study: there is one true minimum value, so every algorithm can be checked exactly. The same algorithms are used on non-convex problems, where they promise much less---usually only a point where the gradient is nearly zero (Theorem~\ref{thm:nonconvex}). In this project a non-convex function appears only as a test problem (Rosenbrock, Section~\ref{sec:numerics}); a non-convex traffic model is future work.
+
+% ================================================================= background
+\section{Mathematical Background}\label{sec:background}
+This section collects the few ideas needed later \cite{boyd2004,nocedal2006}.
+
+\begin{definition}[Convex function]
+$f$ is \emph{convex} if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y$ and all $t\in[0,1]$.
+\end{definition}
+The straight line joining two points of the graph never goes below the graph (a bowl shape). For a differentiable function of one variable this is the same as saying that \emph{$f'$ never decreases}. The key benefit: every local minimum of a convex function is a global minimum.
+
+\begin{definition}[Smoothness and strong convexity]
+For one variable, $f'$ is \emph{$L$-Lipschitz} if $\abs{f'(x)-f'(y)}\le L\abs{x-y}$, and $f$ is \emph{$m$-strongly convex} ($m>0$) if $\bigl(f'(x)-f'(y)\bigr)(x-y)\ge m(x-y)^2$, for all $x,y$.
+\end{definition}
+Together these say that the slope of $f'$ lies between $m$ and $L$: the bowl is neither flat nor arbitrarily sharp. A strongly convex function has exactly one minimizer on an interval. The ratio $\kappa=L/m$ is the \emph{condition number}; in several variables a large $\kappa$ means a long narrow valley, which makes simple algorithms slow.
+
+\begin{definition}[Projection]
+For an interval $[\ell,u]$, the \emph{projection} $P(z)=\min\{u,\max\{\ell,z\}\}$ is the allowed point nearest to $z$.
+\end{definition}
+In words: if a step takes us outside the allowed range, move back to the nearest end.
 
 % ====================================================================== model
-\chapter{Mathematical Model}\label{ch:model}
-\section{Queue dynamics}
-Counting vehicles on one phase over one cycle (conservation of vehicles): the final queue equals the initial queue plus arrivals minus departures. Arrivals number $\lambda_iC$; departures number at most $\mu_ig_i$, since vehicles leave only during green; and a queue cannot be negative. Hence
+\section{The Mathematical Model}\label{sec:model}
+\subsection{Predicting a queue}
+For phase $i$ (1 = North--South, 2 = East--West) let $q_i$ be the vehicles waiting now, $\lambda_i$ the arrival rate (vehicles per second) and $\mu_i$ the number of vehicles that can leave per second of green. Counting vehicles over one cycle:
+\[
+\text{signed queue}\;=\;\underbrace{q_i}_{\text{waiting now}}+\underbrace{\lambda_iC}_{\text{new arrivals}}-\underbrace{\mu_ig_i}_{\text{can leave during green}} .
+\]
+A real queue cannot be negative, so with $\pos{a}=\max(0,a)$,
 \begin{equation}\label{eq:queue}
-Q_i(g_i)=\pos{a_i(g_i)},\qquad a_i(g_i)=q_i+\lambda_iC-\mu_ig_i=\mu_i(\alpha_i-g_i),
+Q_i(g_i)=\pos{a_i},\qquad a_i=q_i+\lambda_iC-\mu_ig_i=\mu_i(\alpha_i-g_i),\qquad \alpha_i=\frac{q_i+\lambda_iC}{\mu_i}.
 \end{equation}
-where $\pos{a}=\max(0,a)$ and $\alpha_i=(q_i+\lambda_iC)/\mu_i$ is the green time that would just clear phase $i$.
+Here $\alpha_i$ has a clear meaning: \emph{the green time needed to clear phase $i$ completely}. We assume arrivals and departures happen at constant rates and ignore exactly when, inside the cycle, a vehicle arrives.
 
-\begin{assumption}\label{ass:model}
-Over one cycle, arrivals enter at a constant rate; discharge during effective green is at a constant rate $\mu_i>0$; the instant of arrival within the cycle is ignored; and $q_i,\lambda_i\ge0$, $w_i>0$, $\beta\ge0$.
-\end{assumption}
-
-\section{Objective and constraints}
+\subsection{The cost to minimize}
 \begin{equation}\label{eq:J}
-J(g_1,g_2)=\sum_{i=1}^{2}w_i\,\pos{q_i+\lambda_iC-\mu_ig_i}^2+\beta\sum_{i=1}^{2}\lambda_i(C-g_i)^2 .
+J(g_1,g_2)=\underbrace{\sum_{i=1}^{2}w_i\,Q_i^2}_{\text{queues left over}}\;+\;\underbrace{\beta\sum_{i=1}^{2}\lambda_i(C-g_i)^2}_{\text{long red times}}
 \end{equation}
-The first term penalizes vehicles left waiting. Squaring penalizes imbalance: one queue of $20$ costs $400$, two queues of $10$ cost $200$. The second term is a proxy for the delay incurred during red ($C-g_i$ being the time phase $i$ is not green); it is not a delay formula. Dimensionally the first term has units veh$^2$ and $\lambda_i(C-g_i)^2$ has units veh\,s, so $\beta$ carries units of veh/s and its value sets the balance. The optimization problem is
-\begin{equation}\label{eq:P}
-\tag{P}
-\min_{g\in\R^2} J(g)\quad\text{subject to}\quad g_1+g_2=G,\qquad \gmin\le g_i\le\gmax .
+\begin{itemize}
+  \item \textbf{Why square the queue?} One queue of 20 costs $400$; two queues of 10 cost $200$. Squaring avoids starving one direction.
+  \item \textbf{Why the second term?} $C-g_i$ is the time phase $i$ is not green. It is a rough substitute for delay, weighted by how busy the road is.
+  \item $w_i>0$ sets the importance of each phase and $\beta\ge0$ the importance of the second term.
+\end{itemize}
+The optimization problem is
+\begin{equation}\label{eq:P}\tag{P}
+\min_{g_1,g_2}\;J(g_1,g_2)\quad\text{subject to}\quad g_1+g_2=G,\qquad\gmin\le g_i\le\gmax .
 \end{equation}
 
-\section{Parameters}
+\subsection{Symbols and values}
 \begin{table}[H]
 \centering\small
-\renewcommand{\arraystretch}{0.9}
-\caption{Parameters of the control problem.}\label{tab:params}
-\begin{tabular}{lll}
+\caption{Symbols, with the values used in the simulation and in the hand examples.}\label{tab:symbols}
+\begin{tabular}{llcc}
 \toprule
-Quantity & Value & Origin\\
+Symbol & Meaning & Simulation & Examples\\
 \midrule
-Cycle $C$ & $90$ s & design\\
-Yellow, all-red (per phase) & $3$ s, $2$ s & design\\
-Lost time $L$, budget $G$ & $12$ s, $78$ s & measured start-up loss (Section~\ref{sec:calib})\\
-Green bounds $\gmin,\gmax$ & $10$ s, $70$ s & design\\
-Saturation flow $s_i$ & $1860$ veh/h & measured: $1862$ veh/h\\
-Queue weights $w_i$ & $1$ & design\\
-$\beta$, estimation window & tuned & Chapter~\ref{ch:design}\\
+$C$ & cycle length (s) & 90 & 90\\
+$G$ & usable green time (s) & 78 & 80\\
+$[\gmin,\gmax]$ & limits on each green (s) & $[10,70]$ & $[10,70]$\\
+$\mu_i$ & vehicles leaving per green second & $1860/3600$ & 0.5\\
+$w_i$ & queue weights & 1 & 1\\
+$\beta$ & weight of the red-time term & tuned & 0.1\\
+$q_i,\ \lambda_i$ & queue and arrival rate & measured & chosen\\
 \bottomrule
 \end{tabular}
 \end{table}
-The textbook examples below use the rounder values $C=90$, $G=80$, $\mu_i=0.5$, $\lambda=(0.2,0.1)$, $w_i=1$, $\beta=0.1$; the simulations use Table~\ref{tab:params}.
+The examples use round numbers so they can be done by hand.
+
+\begin{example}[Computing the cost]\label{ex:cost}
+Take $q=(20,15)$, $\lambda=(0.2,0.1)$ and an equal split $g=(40,40)$. Then $a_1=20+18-20=18$ and $a_2=15+9-20=4$, so
+$J=18^2+4^2+0.1\,(0.2\cdot50^2+0.1\cdot50^2)=340+75=415$. Can another split do better? Section~\ref{sec:analysis} answers this.
+\end{example}
+
+% ============================================================ walk-through
+\section{The Whole Project in One Signal Cycle}\label{sec:walk}
+Before the theory, here is everything the program does, once per cycle, with numbers.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm,>=Latex,
+  box/.style={draw=black!60,rounded corners=2pt,align=center,minimum height=10mm,minimum width=22mm,font=\small}]
+  \node[box] (m) {1. Measure\\queues};
+  \node[box,right=of m] (e) {2. Estimate\\arrival rates};
+  \node[box,right=of e] (o) {3. Optimize\\the split};
+  \node[box,right=of o] (r) {4. Round\\and check};
+  \node[box,right=of r] (a) {5. Apply to\\the lights};
+  \draw[->] (m)--(e); \draw[->] (e)--(o); \draw[->] (o)--(r); \draw[->] (r)--(a);
+  \draw[->] (a.south)--++(0,-6mm)-|(m.south) node[pos=0.25,below,font=\scriptsize]{next cycle};
+\end{tikzpicture}
+\caption{The control loop, run once every $90$ seconds in the simulator.}\label{fig:loop}
+\end{figure}
+
+\paragraph{Step 1: measure.} Suppose the sensors report queues $q=(14,6)$ vehicles.
+
+\paragraph{Step 2: estimate arrival rates.} Count the vehicles that arrived during the last $\Delta t$ seconds and divide: $\hat\lambda=N/\Delta t$. With $\Delta t=360$ and counts $N=(101,36)$, $\hat\lambda\approx(0.28,\,0.10)$ vehicles per second.
+
+\paragraph{Step 3: optimize.} With $\mu=1860/3600=0.5167$, equation~\eqref{eq:queue} gives the green needed to clear each phase:
+\[
+\alpha_1=\frac{14+0.28\cdot90}{0.5167}=75.87\text{ s},\qquad\alpha_2=\frac{6+0.10\cdot90}{0.5167}=29.03\text{ s}.
+\]
+Since $\alpha_1+\alpha_2\approx104.9>78$, \emph{both queues cannot be cleared}. With $\beta=0$ (the value used by our final controller), the best split leaves equal queues (Section~\ref{sec:exact} shows why):
+\[
+g_1^\star=\frac{\alpha_1+G-\alpha_2}{2}=\frac{75.87+78-29.03}{2}=62.42,\qquad g_2^\star=15.58,\qquad Q_1^\star=Q_2^\star=6.95 .
+\]
+\paragraph{Step 4: round and check.} Signals use whole seconds. Compare the two neighbours: $J(62)=7.17^2+6.73^2=96.70$ and $J(63)=6.65^2+7.25^2=96.78$. So the plan is $(62,16)$. For comparison, the equal split $(39,39)$ costs $J=362.9$. The plan is then checked: whole numbers, within $[10,70]$, adding to $78$, and computed within $0.1$\,s. If any check fails, the equal split is used instead.
+
+\paragraph{Step 5: apply.} Drivers lose about one second when starting, so the lights show one second more than planned: North--South green $63$\,s, yellow $3$\,s, all-red $2$\,s, then East--West green $17$\,s, yellow $3$\,s, all-red $2$\,s, a total of $90$\,s. A plan is never changed in the middle of a cycle.
 
 % =================================================================== analysis
-\chapter{Analysis of the Optimization Problem}\label{ch:analysis}
-\section{Regularity and convexity}
+\section{Analysis of the Optimization Problem}\label{sec:analysis}
+\subsection{The building block}
 \begin{lemma}\label{lem:h}
-The function $h(a)=\pos{a}^2$ is convex and continuously differentiable on $\R$, with $h'(a)=2\pos{a}$, and $h'$ is Lipschitz with constant $2$. It is not twice differentiable at $0$.
+$h(a)=\pos{a}^2$ is convex and has a continuous derivative $h'(a)=2\pos{a}$, with $h'$ 2-Lipschitz. Its second derivative does not exist at $a=0$.
 \end{lemma}
 \begin{proof}
-For $a\neq0$ differentiation gives $h'(a)=2a$ if $a>0$ and $0$ if $a<0$. At $0$, $\lim_{t\downarrow0}t^2/t=0=\lim_{t\uparrow0}0/t$, so $h'(0)=0$. Thus $h'(a)=2\pos{a}$, which is non-decreasing (hence $h$ is convex) and $2$-Lipschitz. The one-sided derivatives of $h'$ at $0$ are $0$ and $2$.
+If $a>0$, $h'(a)=2a$; if $a<0$, $h'(a)=0$. At $a=0$ the two one-sided slopes are $\lim_{t\downarrow0}t^2/t=0$ and $0$, so $h'(0)=0$. Hence $h'(a)=2\pos{a}$ for every $a$. This never decreases (so $h$ is convex) and changes at most twice as fast as $a$. The slope of $h'$ jumps from $0$ to $2$ at $a=0$.
 \end{proof}
+\inwords{Squaring smooths out the corner of $\max(0,a)$, so gradient methods can be used. The second derivative still jumps where a queue becomes empty.}
 
 \begin{theorem}\label{thm:convex}
-Under Assumption~\ref{ass:model}, $J$ is convex and $C^1$ on $\R^2$, with
+$J$ is convex and continuously differentiable, with
 \begin{equation}\label{eq:grad}
 \frac{\partial J}{\partial g_i}=-2w_i\mu_iQ_i-2\beta\lambda_i(C-g_i).
 \end{equation}
-Its gradient is Lipschitz with constant $\max_i\,(2k_i+2\beta\lambda_i)$, where $k_i=w_i\mu_i^2$. Wherever $a_1a_2\neq0$ the Hessian exists and equals $\operatorname{diag}(d_1,d_2)$ with $d_i=2k_i\,\mathbf 1_{\{a_i>0\}}+2\beta\lambda_i$.
 \end{theorem}
 \begin{proof}
-Each $a_i$ is affine in $g_i$, so by Lemma~\ref{lem:h} each $w_ih(a_i(g_i))$ is convex and $C^1$; each $\beta\lambda_i(C-g_i)^2$ is a convex quadratic. A non-negative combination preserves convexity and $C^1$ regularity, and the chain rule with $a_i'=-\mu_i$ gives~\eqref{eq:grad}. $J$ is separable, each partial derivative depends only on $g_i$ and is Lipschitz with constant $2w_i\mu_i^2+2\beta\lambda_i$; the Euclidean Lipschitz constant of a separable gradient is the largest of these.
+Each $a_i$ is a linear (affine) function of $g_i$. A convex function of an affine function is convex, so each $w_ih(a_i)$ is convex by Lemma~\ref{lem:h}. Each $\beta\lambda_i(C-g_i)^2$ is a convex parabola. A sum of convex functions with non-negative weights is convex. The formula follows from the chain rule with $\partial a_i/\partial g_i=-\mu_i$.
 \end{proof}
+\inwords{Both terms of the gradient are negative or zero when $g_i\le C$: more green never hurts that phase. The difficulty comes only from the shared budget.}
 
-\section{Reduction to one variable}
-Setting $g=g_1$, $g_2=G-g$ turns~\eqref{eq:P} into $\min_{g\in[\ell,u]}\varphi(g)$, where $\varphi(g)=J(g,G-g)$ and
+\subsection{Reducing to one variable}
+Because $g_2=G-g_1$, write $g=g_1$ and $\varphi(g)=J(g,G-g)$. The limits on both greens become one interval:
 \[
-\ell=\max(\gmin,\,G-\gmax),\qquad u=\min(\gmax,\,G-\gmin).
+\ell=\max(\gmin,\;G-\gmax)\;\le\; g\;\le\; u=\min(\gmax,\;G-\gmin).
 \]
-\begin{proposition}\label{prop:feas}
-If $\gmin\le\gmax$, problem~\eqref{eq:P} is feasible if and only if $2\gmin\le G\le2\gmax$.
-\end{proposition}
-\begin{proof}
-Feasibility means $\ell\le u$, i.e.\ each of $\gmin,\,G-\gmax$ is at most each of $\gmax,\,G-\gmin$. Two of these four inequalities, $\gmin\le\gmax$ and $G-\gmax\le G-\gmin$, hold by hypothesis; the other two are $2\gmin\le G$ and $G\le 2\gmax$.
-\end{proof}
-
-Using $w_i\mu_iQ_i=k_i\pos{\alpha_i-g_i}$, the derivative of $\varphi$ is
+Such a $g$ exists exactly when $2\gmin\le G\le2\gmax$ (given $\gmin\le\gmax$). Put $k_i=w_i\mu_i^2$. Since $w_i\mu_iQ_i=k_i\pos{\alpha_i-g_i}$,
 \begin{equation}\label{eq:dphi}
-\varphi'(g)=-2k_1\pos{\alpha_1-g}+2k_2\pos{\alpha_2-G+g}-2\beta\lambda_1(C-g)+2\beta\lambda_2(C-G+g),
+\varphi'(g)=-2k_1\pos{\alpha_1-g}+2k_2\pos{\alpha_2-G+g}-2\beta\lambda_1(C-g)+2\beta\lambda_2(C-G+g).
 \end{equation}
-a continuous, non-decreasing, piecewise-linear function with at most two breakpoints, $\alpha_1$ and $G-\alpha_2$.
+\inwords{$\varphi'$ is made of straight-line pieces that join continuously and never go down. It bends only where a queue becomes empty, at $g=\alpha_1$ and $g=G-\alpha_2$.}
 
-\section{Existence and uniqueness}
+\subsection{Existence and uniqueness}
 \begin{theorem}\label{thm:exist}
-Let~\eqref{eq:P} be feasible. Then a minimizer exists and every local minimizer is global. Moreover $\varphi'$ is Lipschitz with constant $L_\varphi=\sum_i(2k_i+2\beta\lambda_i)$, and for all $x,y$,
-\begin{equation}\label{eq:strong}
-\bigl(\varphi'(x)-\varphi'(y)\bigr)(x-y)\ge m\,(x-y)^2,\qquad m=2\beta(\lambda_1+\lambda_2).
-\end{equation}
-Consequently, if $m>0$ then $\varphi$ is strongly convex and the minimizer is unique.
-\end{theorem}
-\begin{proof}
-$\varphi$ is continuous on the compact interval $[\ell,u]$, so a minimum is attained (Weierstrass); convexity makes every local minimum global. In~\eqref{eq:dphi} the two positive-part terms are non-decreasing with slopes in $[0,2k_i]$, and the last two terms together have constant slope $m$. Hence every difference quotient of $\varphi'$ lies in $[m,L_\varphi]$, which gives both bounds. Strict monotonicity of $\varphi'$ when $m>0$ yields uniqueness.
-\end{proof}
-
-\begin{proposition}[The case $m=0$]\label{prop:flat}
-Suppose $\beta(\lambda_1+\lambda_2)=0$ and set $Z=[\ell,u]\cap[\alpha_1,\,G-\alpha_2]$.
-\begin{enumerate}[label=(\alph*)]
-  \item If $Z\neq\emptyset$, the set of minimizers is exactly $Z$ and $\min\varphi=0$.
-  \item If $\alpha_1+\alpha_2>G$, then $\varphi$ is strongly convex with modulus at least $2\min(k_1,k_2)$, and the minimizer is unique.
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-Now $\varphi(g)=w_1\mu_1^2\pos{\alpha_1-g}^2+w_2\mu_2^2\pos{\alpha_2-G+g}^2\ge0$. (a) $\varphi(g)=0$ exactly when $g\ge\alpha_1$ and $g\le G-\alpha_2$. (b) Here $\alpha_1>G-\alpha_2$, so every $g$ satisfies $g<\alpha_1$ or $g>G-\alpha_2$ (or both): if $g\ge\alpha_1$ then $g>G-\alpha_2$. Thus at every point at least one positive-part term in~\eqref{eq:dphi} is active, and $\varphi''\ge 2\min(k_1,k_2)$ almost everywhere.
-\end{proof}
-\begin{remark}\label{rem:flat}
-Part (a) matters in practice: tuning in the second experiment selected $\beta=0$. When both queues can be cleared, the solver's starting point $G/2$ is already optimal if it lies in $Z$, and the controller returns the equal split (Section~\ref{sec:exp2}).
-\end{remark}
-
-\section{Optimality conditions}
-Let $P(g)=\min\{u,\max\{\ell,g\}\}$.
-\begin{theorem}[Fixed-point characterization]\label{thm:fixed}
-For any $\tau>0$, $g^\star\in[\ell,u]$ minimizes $\varphi$ over $[\ell,u]$ if and only if $g^\star=P\bigl(g^\star-\tau\varphi'(g^\star)\bigr)$.
-\end{theorem}
-\begin{proof}
-For convex differentiable $\varphi$ on a convex set, optimality is equivalent to the variational inequality $\varphi'(g^\star)(g-g^\star)\ge0$ for all $g\in[\ell,u]$. By the projection theorem, $p=P(z)$ if and only if $(z-p)(g-p)\le0$ for all feasible $g$. With $z=g^\star-\tau\varphi'(g^\star)$ and $p=g^\star$ this reads $-\tau\varphi'(g^\star)(g-g^\star)\le0$, the variational inequality.
-\end{proof}
-Hence the appropriate stopping criterion is the residual $r(g)=\abs{g-P(g-\varphi'(g))}$. The test $\varphi'(g)=0$ is wrong: at a bound the optimal derivative need not vanish (Example~\ref{ex:A}).
-
-\begin{proposition}[Projection in two variables]\label{prop:proj}
-The nearest point to $y\in\R^2$ in the feasible set of~\eqref{eq:P} is $(g,G-g)$ with $g=P\bigl((y_1-y_2+G)/2\bigr)$.
-\end{proposition}
-\begin{proof}
-$(g-y_1)^2+(G-g-y_2)^2=2\bigl(g-\tfrac{y_1-y_2+G}{2}\bigr)^2+\text{const}$, and the minimizer of this one-dimensional quadratic over $[\ell,u]$ is the projection of its vertex.
-\end{proof}
-
-\section{Karush--Kuhn--Tucker conditions and sensitivity}
-With multipliers $\nu\in\R$ and $\eta_i,\zeta_i\ge0$,
+A minimizer of $\varphi$ on $[\ell,u]$ exists, and every local minimum is global. The slope of $\varphi'$ always lies between
 \[
-\mathcal L=J(g)+\nu(g_1+g_2-G)+\sum_i\eta_i(\gmin-g_i)+\sum_i\zeta_i(g_i-\gmax).
+m=2\beta(\lambda_1+\lambda_2)\qquad\text{and}\qquad L_\varphi=\sum_{i=1}^{2}(2k_i+2\beta\lambda_i).
 \]
-Since $J$ is convex and $C^1$ and the constraints are affine, the conditions
-\begin{gather*}
-\partial_iJ+\nu-\eta_i+\zeta_i=0,\qquad g_1+g_2=G,\qquad \gmin\le g_i\le\gmax,\\
-\eta_i,\zeta_i\ge0,\qquad \eta_i(\gmin-g_i)=\zeta_i(g_i-\gmax)=0
-\end{gather*}
-are necessary and sufficient for optimality \cite{boyd2004}.
-
-\begin{proposition}[Shadow price of green time]\label{prop:shadow}
-Let $m>0$, let $V(G)=\min\{J(g):\,g_1+g_2=G,\ g\in[\gmin,\gmax]^2\}$ with $C$ held fixed, and suppose no bound is active at the minimizer. Then $V'(G)=-\nu$.
-\end{proposition}
+Hence if $m>0$ the minimizer is unique.
+\end{theorem}
 \begin{proof}
-Near such a $G$ we have $V(G)=\min_x J(x,G-x)$ with the minimizer $x^\star(G)$ interior and unique; it depends continuously on $G$. By the envelope theorem for a $C^1$ function with a unique, continuous minimizer, $V'(G)=\partial_2J(x^\star,G-x^\star)$. Stationarity gives $\partial_2J=-\nu$.
+A continuous function on a closed interval attains its minimum (Weierstrass), and convexity makes local minima global. In~\eqref{eq:dphi} the term from phase $i$'s queue has slope $0$ (queue empty) or $2k_i$ (not empty), and the two $\beta$ terms have constant total slope $m$. Adding the smallest and largest possibilities shows the slope is between $m$ and $L_\varphi$. If $m>0$, $\varphi'$ is strictly increasing, so it can cross zero at most once.
 \end{proof}
 
-\section{Explicit solution and worked examples}
+\begin{proposition}[When $\beta=0$]\label{prop:flat}
+Let $\beta=0$ and $Z=[\ell,u]\cap[\alpha_1,\,G-\alpha_2]$.
+\textup{(a)} If $Z$ is not empty, the minimizers are exactly the points of $Z$, and $\min\varphi=0$.
+\textup{(b)} If $\alpha_1+\alpha_2>G$, the minimizer is unique.
+\end{proposition}
+\begin{proof}
+Now $\varphi(g)=k_1\pos{\alpha_1-g}^2+k_2\pos{\alpha_2-(G-g)}^2\ge0$. (a) It is zero exactly when $g\ge\alpha_1$ and $G-g\ge\alpha_2$. (b) Here $\alpha_1>G-\alpha_2$, so for every $g$ we have $g<\alpha_1$ or $g>G-\alpha_2$: at least one queue is non-empty. So the slope of $\varphi'$ is at least $2\min(k_1,k_2)>0$.
+\end{proof}
+\inwords{If there is enough green to clear both roads, many splits are equally good. Our program starts at the equal split $G/2$ and keeps it if it already clears both. This explains one of our results in Section~\ref{sec:results}.}
+
+\subsection{How to recognise the optimum}
+\begin{theorem}\label{thm:fixed}
+For any $t>0$, a point $g^\star\in[\ell,u]$ minimizes $\varphi$ if and only if
+$g^\star=P\bigl(g^\star-t\,\varphi'(g^\star)\bigr)$.
+\end{theorem}
+\begin{proof}
+For a convex function on an interval (with $\ell<u$) there are three cases. Inside the interval, $g^\star$ is optimal exactly when $\varphi'(g^\star)=0$, and an interior point is left unmoved by the projected step exactly in this case. At $g^\star=\ell$, it is optimal exactly when $\varphi'(\ell)\ge0$; then the step points left (or nowhere) and $P$ returns $\ell$. At $g^\star=u$, it is optimal exactly when $\varphi'(u)\le0$, and then $P$ returns $u$.
+\end{proof}
+\inwords{``A downhill step, pushed back into the allowed range, goes nowhere.'' So the algorithms stop when $\abs{g-P(g-\varphi'(g))}$ is tiny. Testing $\varphi'(g)=0$ would be wrong when the optimum is at a limit.}
+
+\paragraph{KKT conditions.} The same facts can be written with multipliers: $\nu$ for $g_1+g_2=G$ and $\eta_i,\zeta_i\ge0$ for the lower and upper limits,
+\[
+\frac{\partial J}{\partial g_i}+\nu-\eta_i+\zeta_i=0,\qquad\eta_i(\gmin-g_i)=0,\qquad\zeta_i(g_i-\gmax)=0,
+\]
+together with the constraints. For a convex problem with linear constraints these conditions are necessary and sufficient \cite{boyd2004}. The last two equations (\emph{complementary slackness}) say that a multiplier can be non-zero only if its limit is reached.
+
+\begin{proposition}[Meaning of $\nu$]\label{prop:shadow}
+If $m>0$, no limit is active, and $V(G)$ denotes the smallest cost with budget $G$ ($C$ fixed), then $V'(G)=-\nu$.
+\end{proposition}
+\begin{proof}
+$V(G)=J(x,G-x)$ at the best $x=x(G)$, which is unique and depends continuously on $G$. By the envelope theorem we may differentiate in $G$ as if $x$ were fixed, because the effect of changing $x$ is $\partial J/\partial g_1-\partial J/\partial g_2=0$ at the optimum. What remains is $\partial J/\partial g_2=-\nu$.
+\end{proof}
+\inwords{$\nu$ is the value of one extra second of green: how much the cost would fall.}
+
+\subsection{Solving exactly}\label{sec:exact}
 \begin{proposition}\label{prop:closed}
-Let $m>0$, let $\hat g$ be the unique zero of~\eqref{eq:dphi} on $\R$, and let $I_i\in\{0,1\}$ indicate whether the positive part of phase $i$ is active at $\hat g$. Then
+Let $m>0$ and let $\hat g$ be the zero of~\eqref{eq:dphi} on the whole line. Let $I_i=1$ if phase $i$'s queue is non-empty at $\hat g$ and $I_i=0$ otherwise. Then $g^\star=P(\hat g)$ and
 \begin{equation}\label{eq:closed}
-\hat g=\frac{k_1I_1\alpha_1+k_2I_2(G-\alpha_2)+\beta\lambda_1C-\beta\lambda_2(C-G)}{k_1I_1+k_2I_2+\beta(\lambda_1+\lambda_2)},
-\qquad g^\star=P(\hat g).
+\hat g=\frac{k_1I_1\alpha_1+k_2I_2(G-\alpha_2)+\beta\lambda_1C-\beta\lambda_2(C-G)}{k_1I_1+k_2I_2+\beta(\lambda_1+\lambda_2)}.
 \end{equation}
 \end{proposition}
 \begin{proof}
-On the linear piece containing $\hat g$, \eqref{eq:dphi} is affine and solving $\varphi'=0$ gives the formula. Since $\varphi'$ is increasing, $\varphi'(\ell)\ge0$ if $\hat g\le\ell$ and $\varphi'(u)\le0$ if $\hat g\ge u$; Theorem~\ref{thm:fixed} then gives $g^\star=P(\hat g)$.
+On the piece containing $\hat g$ the function~\eqref{eq:dphi} is linear; setting it to zero and solving gives the formula. If $\hat g<\ell$, then $\varphi'(\ell)>0$, so by Theorem~\ref{thm:fixed} the optimum is $\ell=P(\hat g)$; similarly for $u$.
 \end{proof}
-Because there are at most three linear pieces, the piece containing $\hat g$ is found by evaluating $\varphi'$ at the two breakpoints. The one-dimensional problem therefore has an exact solution in constant time. It serves as a theoretical benchmark; the iterative methods are studied because they extend to settings where no such formula exists.
+\textbf{Equal queues.} For $\beta=0$ with both queues non-empty at an optimum inside the range, $\varphi'(g)=0$ reads $k_1(\alpha_1-g)=k_2(\alpha_2-G+g)$, that is $w_1\mu_1Q_1=w_2\mu_2Q_2$. With equal weights and discharge rates the best split therefore \emph{leaves equal queues}, $g^\star=(\alpha_1+G-\alpha_2)/2$, the formula used in Section~\ref{sec:walk}. A formula exists only because our problem is small; the algorithms of Section~\ref{sec:algorithms} also work when no formula exists.
 
-\begin{corollary}[Equalization]\label{cor:equal}
-If $\beta=0$, $\alpha_1+\alpha_2>G$ and the minimizer is interior with both queues positive, then $w_1\mu_1Q_1^\star=w_2\mu_2Q_2^\star$. With equal weights and discharge rates the residual queues are equal and $g^\star=(\alpha_1+G-\alpha_2)/2$.
-\end{corollary}
-\begin{proof}
-$\varphi'(g^\star)=-2w_1\mu_1Q_1^\star+2w_2\mu_2Q_2^\star=0$.
-\end{proof}
-
-\begin{example}[Interior optimum, case B]\label{ex:B}
-Let $q=(20,15)$ with the textbook parameters. Then $\partial_1J=-41.6+0.54g_1$ and $\partial_2J=-25.8+0.52g_2$ while both queues are positive, so $\varphi'(g)=-57.4+1.06g$ and $g^\star=57.4/1.06\approx54.1509$, giving $Q^\star\approx(10.92,\,11.08)$ and $J^\star\approx308.87$ (compared with $J=415$ at the equal split). No bound is active, $\nu=-\partial_1J\approx12.36$: one further second of budget lowers $J^\star$ by about $12.36$. For general $\beta$, while the same pieces remain active, $g^\star(\beta)=(54+34\beta)/(1+0.6\beta)$.
+\subsection{Two worked examples}
+\begin{example}[Optimum inside the range]\label{ex:B}
+Continue Example~\ref{ex:cost}: $q=(20,15)$. While both queues are non-empty,
+\[
+\frac{\partial J}{\partial g_1}=-41.6+0.54g_1,\qquad\frac{\partial J}{\partial g_2}=-25.8+0.52g_2 .
+\]
+Put $g_2=80-g$ and subtract: $\varphi'(g)=-57.4+1.06g$. Setting this to zero gives $g^\star=57.4/1.06\approx54.15$, so $g_2^\star\approx25.85$, queues $(10.92,\,11.08)$ and cost $J^\star\approx308.87$, much better than $415$. No limit is active and $\nu=-\partial J/\partial g_1\approx12.36$.
+\end{example}
+\begin{example}[Optimum on a limit]\label{ex:A}
+Let $q=(40,10)$. At the upper limit $g=70$ the queues are $(23,14)$ and $\varphi'(70)=-8.2$. The slope still points towards larger $g$, but $g$ cannot grow: $g^\star=70$ and $J^\star=797$, even though $\varphi'(g^\star)\ne0$.
 \end{example}
 
-\begin{example}[Optimum on a bound, case A]\label{ex:A}
-Let $q=(40,10)$. At $g=70$ one finds $\varphi'(70)=-8.2<0$, so $g^\star=u=70$ and $J^\star=797$ although $\varphi'(g^\star)\neq0$. The conditions hold for every $\nu\in[15.6,\,23.8]$: the multipliers are not unique because the three active constraints are linearly dependent.
-\end{example}
-
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=0.49\linewidth,height=60mm,xlabel={$g$ (s)},ylabel={$\varphi(g)$},
-  domain=10:70,samples=121,title={Objective},legend pos=north east,legend style={font=\scriptsize,draw=none},
+\begin{axis}[width=0.47\linewidth,height=48mm,xlabel={$g$ (s)},ylabel={$\varphi(g)$},
+  domain=10:70,samples=121,title={Cost},legend pos=north east,legend style={font=\scriptsize,draw=none},
   tick label style={font=\scriptsize},label style={font=\small},grid=major,grid style={black!10}]
 \addplot[thick,blue!70!black] {max(0,58-0.5*x)^2+max(0,-21+0.5*x)^2+0.02*(90-x)^2+0.01*(10+x)^2};
-\addlegendentry{case A}
+\addlegendentry{$q=(40,10)$}
 \addplot[thick,orange!85!black,dashed] {max(0,38-0.5*x)^2+max(0,-16+0.5*x)^2+0.02*(90-x)^2+0.01*(10+x)^2};
-\addlegendentry{case B}
+\addlegendentry{$q=(20,15)$}
 \addplot[only marks,mark=*,black] coordinates {(70,797) (54.1509,308.868)};
 \end{axis}
 \end{tikzpicture}\hfill
 \begin{tikzpicture}
-\begin{axis}[width=0.49\linewidth,height=60mm,xlabel={$g$ (s)},ylabel={$\varphi'(g)$},
-  domain=10:70,samples=121,title={Derivative},legend pos=north west,legend style={font=\scriptsize,draw=none},
-  tick label style={font=\scriptsize},label style={font=\small},grid=major,grid style={black!10}]
+\begin{axis}[width=0.47\linewidth,height=48mm,xlabel={$g$ (s)},ylabel={$\varphi'(g)$},
+  domain=10:70,samples=121,title={Slope},tick label style={font=\scriptsize},label style={font=\small},
+  grid=major,grid style={black!10}]
 \addplot[thick,blue!70!black] {-max(0,58-0.5*x)+max(0,-21+0.5*x)-0.04*(90-x)+0.02*(10+x)};
-\addlegendentry{case A}
 \addplot[thick,orange!85!black,dashed] {-max(0,38-0.5*x)+max(0,-16+0.5*x)-0.04*(90-x)+0.02*(10+x)};
-\addlegendentry{case B}
 \addplot[black!50,thin] {0};
 \end{axis}
 \end{tikzpicture}
-\caption[Reduced objective and its derivative]{The reduced objective and its derivative for cases A and B. The derivative is continuous, non-decreasing and piecewise linear; in case A it has no zero inside the feasible interval.}
-\label{fig:phi}
+\caption{The two examples (solid: $q=(40,10)$, dashed: $q=(20,15)$). Dots mark the optima. The slope is continuous, never decreases and bends where a queue empties; for $q=(40,10)$ it never reaches zero inside the range.}\label{fig:phi}
 \end{figure}
 
 % ================================================================= algorithms
-\chapter{Optimization Algorithms}\label{ch:algorithms}
-All methods are implemented directly from their definitions, behind a common interface which records the final point, objective, gradient, projected residual, iteration count, status, run time, feasibility and objective history. No library optimizer is used (SciPy appears only in tests, as an independent cross-check, and in the statistics). A smooth method stops when $\norm{x-P(x-\nabla f(x))}\le10^{-6}$, or on an iteration or time limit.
+\section{The Optimization Algorithms}\label{sec:algorithms}
+All eight are written by us; no library optimizer is used. Each starts from a point and moves step by step. The smooth methods stop when the test of Theorem~\ref{thm:fixed} is below $10^{-6}$, or at a limit on iterations or time. Here $f$ is the function being minimized and $x_k$ the point after $k$ steps.
 
-\section{Gradient descent and projected gradient}
-The fixed-step iteration is $x_{k+1}=P(x_k-t\nabla f(x_k))$.
-\begin{theorem}[Linear convergence on the reduced problem]\label{thm:contraction}
-Let $m>0$ and $0<t<2/L_\varphi$. The iterates $g_{k+1}=P(g_k-t\varphi'(g_k))$ satisfy
-\[
-\abs{g_{k+1}-g^\star}\le\theta\,\abs{g_k-g^\star},\qquad\theta=\max\{\abs{1-tm},\,\abs{1-tL_\varphi}\}<1.
-\]
+\begin{table}[H]
+\centering\small
+\caption{The idea behind each method.}\label{tab:methods}
+\begin{tabular}{ll}
+\toprule
+Method & Idea\\
+\midrule
+Gradient descent & walk downhill with a fixed step\\
+Projected gradient & the same, staying in range and choosing the step by a test\\
+Momentum & keep part of the previous movement\\
+Newton & use curvature to jump to the bottom of a fitted parabola\\
+BFGS & learn the curvature from how the gradient changes\\
+Conjugate gradient & choose directions that do not undo earlier progress\\
+Subgradient & go downhill when the function has corners\\
+Stochastic gradient & go downhill using random samples\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Gradient descent}
+$x_{k+1}=P\bigl(x_k-t\,\nabla f(x_k)\bigr)$, with step size $t$.
+\begin{theorem}\label{thm:contraction}
+Let $m>0$ and $0<t<2/L_\varphi$. On our one-variable problem,
+$\abs{g_{k+1}-g^\star}\le\theta\,\abs{g_k-g^\star}$ with $\theta=\max\{\abs{1-tm},\abs{1-tL_\varphi}\}<1$.
 \end{theorem}
 \begin{proof}
-By Theorem~\ref{thm:fixed}, $g^\star=P(g^\star-t\varphi'(g^\star))$. By~\eqref{eq:strong} and the Lipschitz bound there is $\sigma\in[m,L_\varphi]$ with $\varphi'(g_k)-\varphi'(g^\star)=\sigma(g_k-g^\star)$. Since $P$ is non-expansive,
-$\abs{g_{k+1}-g^\star}\le\abs{(g_k-g^\star)-t\sigma(g_k-g^\star)}=\abs{1-t\sigma}\,\abs{g_k-g^\star}$, and $\abs{1-t\sigma}\le\theta<1$.
+Since the slope of $\varphi'$ is between $m$ and $L_\varphi$, there is an average slope $s\in[m,L_\varphi]$ with $\varphi'(g_k)-\varphi'(g^\star)=s\,(g_k-g^\star)$. By Theorem~\ref{thm:fixed}, $g^\star=P(g^\star-t\varphi'(g^\star))$. Projection never increases distances, so
+$\abs{g_{k+1}-g^\star}\le\abs{(g_k-g^\star)-t\,s\,(g_k-g^\star)}=\abs{1-ts}\,\abs{g_k-g^\star}\le\theta\abs{g_k-g^\star}$.
 \end{proof}
-The proof needs no second derivative, so it covers the jumps of $\varphi''$. The bound $\theta$ is minimized at $t=2/(m+L_\varphi)$. When only convexity holds and $t\le1/L$, the standard estimate $f(x_k)-f^\star\le\norm{x_0-x^\star}^2/(2tk)$ applies \cite{beck2017}.
+\inwords{The error shrinks by a constant factor each step (\emph{linear convergence}). The proof never uses a second derivative, so the jumps in curvature do no harm.}
 
-\paragraph{Backtracking.} When $L$ is unknown, projected gradient chooses $t$ by the Armijo rule along the projection arc \cite{armijo1966}: accept $x^+=P(x-t\nabla f(x))$ if
-\begin{equation}\label{eq:armijo}
-f(x^+)\le f(x)+c\,\nabla f(x)^{\!\top}(x^+-x),
-\end{equation}
-otherwise halve $t$.
-
-\begin{proposition}\label{prop:armijo}
-Let $f$ be a one-dimensional quadratic with curvature $L>0$, unconstrained. Condition~\eqref{eq:armijo} holds if and only if $t\le 2(1-c)/L$. If $t$ is accepted after $2t$ has been rejected, then the new error satisfies $\abs{e^+}\le\max\{c,\,\abs{1-2c}\}\,\abs{e}$ when $c\le\tfrac12$.
-\end{proposition}
-\begin{proof}
-Write $d=f'(x)$. Then $f(x-td)=f(x)-td^2+\tfrac{L}{2}t^2d^2$, so~\eqref{eq:armijo} reads $-t+\tfrac L2t^2\le-ct$, i.e.\ $t\le2(1-c)/L$. Rejection of $2t$ gives $t>(1-c)/L$. The error is $e^+=(1-tL)e$ with $tL\in(1-c,\,2(1-c)]$, so $1-tL\in[2c-1,\,c)$.
-\end{proof}
-\begin{remark}[A finding of this project]\label{rem:armijo}
-With the customary $c=10^{-4}$ the contraction factor permitted by Proposition~\ref{prop:armijo} approaches $1$: steps close to $2/L$ pass the test and the iterates alternate about the solution. One recorded traffic state with a very flat objective required $569$ iterations and exceeded the time budget. With $c=1/4$ the factor is at most $1/2$, and the same state requires $7$.
-\end{remark}
-
-\begin{algorithm}[ht]
-\caption{Projected gradient with Armijo backtracking (the online controller)}\label{alg:pg}
-\begin{algorithmic}[1]
-\Require feasible start $x_0$, tolerance $\varepsilon$, constant $c=1/4$, first trial step $\tau\gets1$
-\For{$k=0,1,2,\dots$}
-  \State $d\gets\nabla f(x_k)$
-  \If{$\norm{x_k-P(x_k-d)}\le\varepsilon$} \State \Return $x_k$ \EndIf
-  \State $t\gets\tau$
-  \Repeat
-    \State $x^+\gets P(x_k-td)$
-    \If{$f(x^+)>f(x_k)+c\,d^{\top}(x^+-x_k)$} \State $t\gets t/2$ \EndIf
-  \Until{$x^+$ satisfies the Armijo condition}
-  \State $x_{k+1}\gets x^+$,\quad $\tau\gets 2t$
-\EndFor
-\end{algorithmic}
-\end{algorithm}
-Close to the optimum the predicted decrease can fall below floating-point resolution in $f$. The implementation then estimates the decrease from gradients, $\tfrac12(\nabla f(x)+\nabla f(x^+))^{\top}(x^+-x)$, which is exact for quadratics.
-
-\section{Heavy-ball momentum}
-Following \cite{polyak1964}, $x_{k+1}=P\bigl(x_k+\gamma v_k-t\nabla f(x_k)\bigr)$ with $v_k=x_k-x_{k-1}$, here $\gamma=0.9$ and $t=1/L$; the velocity is discarded if the step would raise $f$ by more than $10\%$.
-\begin{proposition}\label{prop:momentum}
-On an unconstrained one-dimensional quadratic with curvature $L$ and $t=1/L$, for $0<\gamma<1$ the errors of the unrestarted iteration obey $e_{k+1}=\gamma(e_k-e_{k-1})$, and decay in modulus like $\gamma^{k/2}$.
-\end{proposition}
-\begin{proof}
-$e_{k+1}=e_k+\gamma(e_k-e_{k-1})-tLe_k=\gamma(e_k-e_{k-1})$. The characteristic equation $r^2-\gamma r+\gamma=0$ has discriminant $\gamma(\gamma-4)<0$, so its roots are complex conjugates with $\abs r^2=\gamma$.
-\end{proof}
-For $\gamma=0.9$ the factor is $\sqrt{0.9}\approx0.949$ per step, so reducing an error of order $10$ to $10^{-6}$ takes of order $300$ iterations. This explains the large counts observed for momentum in Chapter~\ref{ch:numerics}, on a problem that plain gradient descent with the same $t$ solves in one step on a quadratic piece. The parameters were deliberately left untuned.
-
-\section{Newton's method}
-The damped, projected iteration solves $\nabla^2f(x_k)p_k=-\nabla f(x_k)$ on the components not blocked by a bound and backtracks along $P(x_k+tp_k)$, falling back to the gradient direction when the reduced Hessian is not positive definite. At a queue kink one element of the generalized Hessian is used. If $x_k$ and $x^\star$ lie on the same quadratic piece and the full step is feasible, then $x_{k+1}=x^\star$. Quadratic local convergence in the classical sense requires smoothness that $J$ lacks across kinks \cite{nocedal2006}; the line search guards against cycling between pieces.
-
-\section{BFGS}
-With $s_k=x_{k+1}-x_k$, $y_k=\nabla f(x_{k+1})-\nabla f(x_k)$ and $\rho_k=1/(y_k^{\top}s_k)$, the inverse approximation is updated by \cite{fletcher1970,nocedal2006}
-\begin{equation}\label{eq:bfgs}
-H_{k+1}=(I-\rho_ks_ky_k^{\top})\,H_k\,(I-\rho_ky_ks_k^{\top})+\rho_ks_ks_k^{\top}.
-\end{equation}
-\begin{proposition}
-If $H_k$ is positive definite and $y_k^{\top}s_k>0$, then $H_{k+1}$ is positive definite and $H_{k+1}y_k=s_k$.
-\end{proposition}
-\begin{proof}
-With $V=I-\rho_ks_ky_k^{\top}$, $v^{\top}H_{k+1}v=(V^{\top}v)^{\top}H_k(V^{\top}v)+\rho_k(s_k^{\top}v)^2\ge0$. Equality forces $s_k^{\top}v=0$ and $V^{\top}v=v-\rho_ky_k(s_k^{\top}v)=0$, hence $v=0$. The secant equation follows from $(I-\rho_ky_ks_k^{\top})y_k=0$.
-\end{proof}
-In one dimension \eqref{eq:bfgs} collapses to $H_{k+1}=s_k/y_k$, the secant method. The update is skipped when $y_k^{\top}s_k$ is not safely positive.
-
-\section{Nonlinear conjugate gradient}
-The Polak--Ribi\`ere$+$ method \cite{polak1969} takes $d_0=-r_0$, $r_k=\nabla f(x_k)$, and
-\[
-\beta^{\mathrm{PR+}}_{k+1}=\max\Bigl\{0,\;\frac{r_{k+1}^{\top}(r_{k+1}-r_k)}{r_k^{\top}r_k}\Bigr\},\qquad d_{k+1}=-r_{k+1}+\beta^{\mathrm{PR+}}_{k+1}d_k,
-\]
-with an exact line search, restarted every $n$ steps, on loss of descent, or when the set of active bounds changes. On a convex quadratic in $\R^n$ with exact search it coincides with linear conjugate gradients and terminates in at most $n$ steps. The line search brackets a root of the directional derivative and refines it by the Illinois variant of regula falsi.
-
-\section{Subgradient method}
-A vector $v$ is a subgradient of a convex $f$ at $x$ if $f(y)\ge f(x)+v^{\top}(y-x)$ for all $y$. The iteration $x_{k+1}=P(x_k-t_kv_k)$ is not monotone, so the best iterate is retained \cite{shor1985}.
-\begin{theorem}\label{thm:subgrad}
-Let $f$ be convex with minimizer $x^\star$ over a closed convex set, $\norm{v_k}\le M$ and $R=\norm{x_0-x^\star}$. Then
-\[
-\min_{0\le j\le k}f(x_j)-f^\star\le\frac{R^2+M^2\sum_{j=0}^kt_j^2}{2\sum_{j=0}^kt_j}.
-\]
-\end{theorem}
-\begin{proof}
-By non-expansiveness of $P$ and the subgradient inequality,
-\[
-\norm{x_{j+1}-x^\star}^2\le\norm{x_j-t_jv_j-x^\star}^2\le\norm{x_j-x^\star}^2-2t_j\bigl(f(x_j)-f^\star\bigr)+t_j^2M^2 .
-\]
-Summing over $j$, discarding $\norm{x_{k+1}-x^\star}^2\ge0$, and bounding each $f(x_j)-f^\star$ below by the minimum gives the result.
-\end{proof}
-With $t_j=t_0/\sqrt{j+1}$ (here $t_0=10$) the right-hand side is $O(\log k/\sqrt k)\to0$. Since a subgradient need not vanish at a nonsmooth minimizer, no residual test certifies optimality; the method stops on its iteration limit or stalling.
-
-\section{Stochastic gradient descent}
-SGD applies stochastic approximation \cite{robbins1951} to the expected objective of Section~\ref{sec:stoch}: $x_{k+1}=P(x_k-t_k\hat g_k)$ with $t_k=t_0/(1+k)^{p}$, $p=0.75$, mini-batches of $16$ Poisson samples, $t_0=1/L$, and averaging of the second half of the iterates. For $p\in(\tfrac12,1]$, $\sum t_k=\infty$ while $\sum t_k^2<\infty$. Pseudo-random numbers are seeded, so every run is reproducible.
-
-% ============================================================== formulations
-\chapter{Alternative Formulations}\label{ch:formulations}
-Because $J$ is $C^1$ and the reduced problem is one-dimensional, \eqref{eq:P} alone cannot exhibit the behaviour of every method. Three further formulations are used; none replaces $J$ as the control objective.
-
-\section{A nonsmooth objective}
-A subgradient method applied to the $C^1$ function $J$ is simply gradient descent. To study nonsmooth behaviour we use
-\begin{equation}
-\Jns(g)=\sum_iw_i\pos{a_i(g_i)}+\beta\sum_i\lambda_i(C-g_i)^2,
-\end{equation}
-which is convex with a kink on each line $a_i=0$. Its subgradients have components $-w_i\mu_i\theta_i-2\beta\lambda_i(C-g_i)$ with $\theta_i=1$ if $a_i>0$, $\theta_i=0$ if $a_i<0$, and $\theta_i\in[0,1]$ if $a_i=0$.
-\begin{example}[Minimizer on a kink, case C]
-For $q=(20,1)$ the reduced derivative is $-3.9+0.06g$ for $g<60$ and $-3.4+0.06g$ for $g>60$. At $g=60$ the subdifferential is $[-0.3,\,0.2]\ni0$, so $g^\star=60$ and $\Jns^\star=75$ although the derivative vanishes nowhere.
-\end{example}
-\begin{remark}
-If both predicted queues are positive and $w_1\mu_1=w_2\mu_2$, the queue terms cancel in the reduced derivative, and the optimal split of $\Jns$ does not depend on the queue lengths. $\Jns$ is therefore a good test of the method but a poor control objective.
-\end{remark}
-
-\section{Stochastic arrivals}\label{sec:stoch}
-Let $A_i\sim\mathrm{Poisson}(\lambda_iC)$ and
-\begin{equation}
-F(g)=\E\Bigl[\sum_iw_i\pos{q_i+A_i-\mu_ig_i}^2\Bigr]+\beta\sum_i\lambda_i(C-g_i)^2 .
-\end{equation}
-\begin{proposition}
-$F$ is convex and $C^1$; the mini-batch gradient is an unbiased estimator of $\nabla F$; and $F(g)\ge J(g)$ for all $g$.
-\end{proposition}
-\begin{proof}
-For each realization the integrand is convex and $C^1$ with derivative bounded in modulus, on compact sets, by an affine function of $A_i$, which is integrable. Dominated convergence permits differentiation under the expectation, giving smoothness and unbiasedness; expectation preserves convexity. Finally $\E A_i=\lambda_iC$, so Jensen's inequality applied to the convex $h$ of Lemma~\ref{lem:h} gives $\E\,h(q_i+A_i-\mu_ig_i)\ge h(q_i+\lambda_iC-\mu_ig_i)$.
-\end{proof}
-The minimizers of $F$ and $J$ generally differ, chiefly when a queue is close to zero. For reference values, $F$ is computed exactly by summation over the Poisson probabilities.
-
-\section{Penalty formulation and conditioning}
-Replacing the equality by a quadratic penalty gives a genuinely two-dimensional problem,
-\begin{equation}
-P_\rho(g)=J(g)+\tfrac{\rho}{2}\,r(g)^2,\qquad r(g)=g_1+g_2-G,\qquad
-\nabla^2P_\rho=\begin{pmatrix}d_1+\rho&\rho\\\rho&d_2+\rho\end{pmatrix}.
-\end{equation}
-\begin{proposition}\label{prop:cond}
-Let $d_1,d_2>0$. The condition number $\kappa(\rho)$ of $\nabla^2P_\rho$ satisfies $\kappa(\rho)\sim 4\rho/(d_1+d_2)$ as $\rho\to\infty$.
-\end{proposition}
-\begin{proof}
-The trace is $d_1+d_2+2\rho$ and the determinant $d_1d_2+\rho(d_1+d_2)$. The larger eigenvalue satisfies $\lambda_+=\text{trace}-\lambda_-$ with $\lambda_-$ bounded, so $\lambda_+\sim2\rho$; then $\lambda_-=\det/\lambda_+\to(d_1+d_2)/2$.
-\end{proof}
-In case B, $d_1+d_2=1.06$, so $\kappa(100)\approx377$; direct computation gives $378$. At an interior minimizer $r=-\partial_iJ/\rho$, so the constraint is violated by $O(1/\rho)$ and $\rho r\to\nu$: the penalty recovers the multiplier of Proposition~\ref{prop:shadow}. Accuracy and conditioning are thus in direct conflict. Penalty solutions are never applied to signals.
-
-\section{Standard test functions}
-To check implementations in higher dimensions we use random strongly convex quadratics $\tfrac12x^{\top}Ax-b^{\top}x$ with prescribed condition number, and Rosenbrock's function \cite{rosenbrock1960} $\sum_{i}100(x_{i+1}-x_i^2)^2+(1-x_i)^2$.
-
-% =================================================================== numerics
-\chapter{Numerical Experiments on the Algorithms}\label{ch:numerics}
-\section{Verification of the mathematics}
-Before implementation, the core formulae (objectives, derivatives, convexity bounds, projection, optimality conditions, worked examples and penalty solutions) were tested against direct definitions of $J$ and $\Jns$ by $135$ automated checks, all of which pass: central finite differences for gradients and Hessians (largest relative error $2.7\times10^{-8}$ against a threshold of $10^{-6}$); one-sided slopes at kinks; randomized tests of the subgradient inequality, convexity, Lipschitz and strong-convexity bounds; projection against dense grids; and every number in the worked examples. Central differences are exact on a quadratic piece and have error $O(h)$ across a kink, which the checks also confirm. Each solver is further tested against an independent reference (dense grid and bisection on the one-sided derivatives).
-Further randomized checks cover statements made in this report: the derivative~\eqref{eq:dphi}, the explicit solution (Proposition~\ref{prop:closed}), the degenerate case (Proposition~\ref{prop:flat}), the contraction and Armijo bounds, the momentum rate and the conditioning estimate. Numerical agreement supports these statements; their justification is the proofs.
-
-\section{Hand-checkable iterations}
-Table~\ref{tab:iter} follows two methods on case B from $g_0=40$. With $t=0.5$ the gradient errors shrink by exactly $1-1.06t=0.47$ per step, as Theorem~\ref{thm:contraction} predicts on a single piece.
-\begin{table}[ht]
-\centering
-\caption{Case B from $g_0=40$ ($g^\star\approx54.1509$).}\label{tab:iter}
+\begin{table}[H]
+\centering\small
+\caption{Example~\ref{ex:B} from $g_0=40$. Gradient descent ($t=0.5$) multiplies the error by $1-0.5\times1.06=0.47$ each step; Newton needs one step.}\label{tab:iter}
 \begin{tabular}{cccc@{\qquad}cc}
 \toprule
- & \multicolumn{3}{c}{Gradient descent, $t=0.5$} & \multicolumn{2}{c}{Newton}\\
-$k$ & $g_k$ & $\varphi'(g_k)$ & $\abs{g_k-g^\star}$ & $g_k$ & $\abs{g_k-g^\star}$\\
+ & \multicolumn{3}{c}{Gradient descent} & \multicolumn{2}{c}{Newton}\\
+$k$ & $g_k$ & $\varphi'(g_k)$ & error & $g_k$ & error\\
 \midrule
-0 & 40.000 & $-15.000$ & 14.151 & 40.0000 & 14.151\\
-1 & 47.500 & $-7.050$ & 6.651 & 54.1509 & $<10^{-4}$\\
+0 & 40.000 & $-15.000$ & 14.151 & 40.000 & 14.151\\
+1 & 47.500 & $-7.050$ & 6.651 & 54.151 & $\approx0$\\
 2 & 51.025 & $-3.314$ & 3.126 & & \\
 3 & 52.682 & $-1.557$ & 1.469 & & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Track T1: the control problem}
-States were recorded from the simulated controller on tuning traffic ($1380$ states). Each method started from the equal split, with no time limit. An \emph{optimal plan} means that the rounded integer plan is optimal among integer plans.
-\begin{table}[ht]
-\centering
-\caption{Track T1: reduced one-dimensional problem on recorded states. Run times depend on the machine.}\label{tab:t1}
-\small\generated{t1}
-\end{table}
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{generated/convergence.pdf}
-\caption[Convergence on recorded states]{Median objective gap against iteration on recorded states, one panel per method.}\label{fig:conv}
-\end{figure}
+\paragraph{Without convexity.} For non-convex functions we can no longer promise a minimum, only a nearly flat point.
+\begin{theorem}\label{thm:nonconvex}
+Let $f:\R^n\to\R$ be bounded below by $f^\star$ with $L$-Lipschitz gradient, and $x_{k+1}=x_k-\nabla f(x_k)/L$. Then
+$\displaystyle\min_{0\le j<k}\norm{\nabla f(x_j)}^2\le\frac{2L\,(f(x_0)-f^\star)}{k}$.
+\end{theorem}
+\begin{proof}
+For $L$-Lipschitz gradients, $f(y)\le f(x)+\nabla f(x)^{\top}(y-x)+\tfrac L2\norm{y-x}^2$ (the \emph{descent lemma}). With $x=x_j$ and $y=x_{j+1}$ this gives $f(x_{j+1})\le f(x_j)-\norm{\nabla f(x_j)}^2/(2L)$. Add these for $j=0,\dots,k-1$; the middle terms cancel, and $f(x_k)\ge f^\star$. The smallest term is at most the average.
+\end{proof}
+\inwords{Some gradient becomes small, but the point found may be a poor local minimum or a saddle point. This is a central difficulty of non-convex optimization.}
 
-\paragraph{Interpretation.}
-All deterministic methods applied to $J$ converge on every state and yield an optimal integer plan. Newton, BFGS and conjugate gradient typically need a single step, as expected for a piecewise quadratic in one variable. Gradient descent with $t=1/L_\varphi$ is exact in one step where both queues are active and slower where the local curvature is below $L_\varphi$ (factor $1-\sigma/L_\varphi$). Momentum is slowest, as Proposition~\ref{prop:momentum} predicts. SGD addresses the expected objective and has no exact stopping test; with $100$ iterations it finds an optimal plan in most, but not all, sampled states. Values of $\Jns$ are not comparable with values of $J$. \textbf{The control problem therefore does not discriminate between converged methods:} they produce the same signal.
+\subsection{Projected gradient with line search (used by our controller)}\label{sec:pg}
+Instead of a fixed step, try a step $t$ and accept $x^+=P(x-t\nabla f(x))$ only if it decreases $f$ enough (the \emph{Armijo rule} \cite{armijo1966}):
+\begin{equation}\label{eq:armijo}
+f(x^+)\le f(x)+c\,\nabla f(x)^{\top}(x^+-x),\qquad 0<c\le\tfrac12 .
+\end{equation}
+Otherwise halve $t$ and try again. The next search starts with twice the accepted step.
+\begin{proposition}\label{prop:armijo}
+For a one-variable parabola with curvature $L$ and no limits, \eqref{eq:armijo} holds exactly when $t\le2(1-c)/L$. If $t$ is accepted just after $2t$ was rejected, the error is multiplied by at most $\max\{c,\abs{1-2c}\}$.
+\end{proposition}
+\begin{proof}
+Let $d=f'(x)\neq0$. Then $f(x-td)=f(x)-td^2+\tfrac L2t^2d^2$, and~\eqref{eq:armijo} becomes $-t+\tfrac L2t^2\le-ct$, i.e.\ $t\le2(1-c)/L$. Rejecting $2t$ means $t>(1-c)/L$. The new error is $(1-tL)$ times the old one, and $tL$ lies in $(1-c,\,2(1-c)]$.
+\end{proof}
+\begin{remark}[What we learnt]\label{rem:armijo}
+The textbook value $c=10^{-4}$ allows steps near $2/L$, which jump to almost the mirror point, again and again. One traffic state needed $569$ iterations and ran out of time. With $c=1/4$ the factor is at most $1/2$ and the same state needs only $7$.
+\end{remark}
 
-\section{Track T2: ill-conditioning}
-\begin{table}[ht]
-\centering
-\caption{Track T2: median iterations on the penalty problem ($200$ states, limit $20\,000$).}\label{tab:t2}
-\generated{t2}
-\end{table}
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.9\linewidth]{generated/conditioning.pdf}
-\caption[Iterations against the penalty parameter]{Median iterations against the penalty parameter $\rho$ (logarithmic axes).}\label{fig:cond}
-\end{figure}
-Table~\ref{tab:t2} separates the methods clearly. For gradient descent and projected gradient the counts grow roughly tenfold as $\rho$ grows from $10$ to $100$, in line with $\kappa=\Theta(\rho)$ (Proposition~\ref{prop:cond}). Momentum is far less sensitive to $\rho$. Newton, BFGS and conjugate gradient need a handful of iterations throughout. The price of a small $\rho$ is visible in the constraint violation, which decays like $1/\rho$. The high-accuracy reference solutions were checked against a two-dimensional grid.
+\subsection{Momentum}
+The heavy-ball method \cite{polyak1964} adds part of the last movement: $x_{k+1}=P\bigl(x_k+\gamma(x_k-x_{k-1})-t\nabla f(x_k)\bigr)$, here with $\gamma=0.9$ and $t=1/L$, restarting if $f$ would rise by more than $10\%$.
+\begin{proposition}\label{prop:momentum}
+On a one-variable parabola with $t=1/L$, no limits and no restarts, the errors satisfy $e_{k+1}=\gamma(e_k-e_{k-1})$ and shrink like $\gamma^{k/2}$.
+\end{proposition}
+\begin{proof}
+Here $\nabla f(x_k)=Le_k$, so $e_{k+1}=e_k+\gamma(e_k-e_{k-1})-e_k$. The characteristic equation $r^2-\gamma r+\gamma=0$ has complex roots (its discriminant $\gamma(\gamma-4)$ is negative) with $\abs{r}^2=\gamma$.
+\end{proof}
+\inwords{With $\gamma=0.9$ each step keeps about $95\%$ of the error, so reaching $10^{-6}$ takes a few hundred steps, while plain gradient descent needs one step on such a parabola. Momentum helps in long narrow valleys, not on an easy one-variable problem.}
 
-\section{Track T3: test functions}
+\subsection{Newton and BFGS}
+\textbf{Newton} solves $\nabla^2f(x_k)\,p_k=-\nabla f(x_k)$ and moves along $p_k$, shortening the step if needed and using the gradient if the matrix is not positive definite. For one variable: $g_{k+1}=g_k-\varphi'(g_k)/\varphi''(g_k)$. If the current point and the optimum lie on the same parabolic piece, one full step is exact (Table~\ref{tab:iter}).
+
+\textbf{BFGS} \cite{fletcher1970,nocedal2006} avoids second derivatives. With $s_k=x_{k+1}-x_k$, $y_k=\nabla f(x_{k+1})-\nabla f(x_k)$ and $\rho_k=1/(y_k^{\top}s_k)$ it updates an estimate $H_k$ of the inverse Hessian:
+\begin{equation}\label{eq:bfgs}
+H_{k+1}=(I-\rho_ks_ky_k^{\top})\,H_k\,(I-\rho_ky_ks_k^{\top})+\rho_ks_ks_k^{\top}.
+\end{equation}
+\begin{proposition}\label{prop:bfgs}
+If $H_k$ is positive definite and $y_k^{\top}s_k>0$, then $H_{k+1}$ is positive definite and $H_{k+1}y_k=s_k$.
+\end{proposition}
+\begin{proof}
+Let $V=I-\rho_ks_ky_k^{\top}$. Then $v^{\top}H_{k+1}v=(V^{\top}v)^{\top}H_k(V^{\top}v)+\rho_k(s_k^{\top}v)^2\ge0$. Equality needs $s_k^{\top}v=0$ and $V^{\top}v=0$; but when $s_k^{\top}v=0$ we have $V^{\top}v=v$, so $v=0$. The second claim holds because $(I-\rho_ky_ks_k^{\top})y_k=0$.
+\end{proof}
+\inwords{Positive definiteness guarantees a downhill direction. In one variable $H_{k+1}=s_k/y_k$, the \emph{secant method}: for example $s=7.5$ and $y=7.95$ give $H=0.943\approx1/1.06$.}
+
+\subsection{Conjugate gradient}
+The Polak--Ribi\`ere method \cite{polak1969} sets $d_0=-r_0$ with $r_k=\nabla f(x_k)$, then
+\[
+b_{k+1}=\max\Bigl\{0,\frac{r_{k+1}^{\top}(r_{k+1}-r_k)}{r_k^{\top}r_k}\Bigr\},\qquad d_{k+1}=-r_{k+1}+b_{k+1}d_k,
+\]
+searching exactly along each $d_k$ and restarting every $n$ steps or when a limit is hit. On a convex quadratic in $n$ variables without limits it finishes in at most $n$ steps \cite{nocedal2006}.
+
+\subsection{Subgradient method}
+At a corner there is no derivative. A \emph{subgradient} $v$ at $x$ is any slope with $f(y)\ge f(x)+v^{\top}(y-x)$ for all $y$. The method \cite{shor1985} is $x_{k+1}=P(x_k-t_kv_k)$. A step may increase $f$, so we keep the best point seen.
+\begin{theorem}\label{thm:subgrad}
+Let $f$ be convex with minimizer $x^\star$, $\norm{v_k}\le M$ and $R=\norm{x_0-x^\star}$. Then
+$\displaystyle\min_{0\le j\le k}f(x_j)-f^\star\le\frac{R^2+M^2\sum t_j^2}{2\sum t_j}$ (sums over $j=0,\dots,k$).
+\end{theorem}
+\begin{proof}
+Projection does not increase distances, and the subgradient inequality gives $v_j^{\top}(x_j-x^\star)\ge f(x_j)-f^\star$. Expanding the square,
+\[
+\norm{x_{j+1}-x^\star}^2\le\norm{x_j-x^\star}^2-2t_j\bigl(f(x_j)-f^\star\bigr)+t_j^2M^2 .
+\]
+Add over $j$, use $\norm{x_{k+1}-x^\star}^2\ge0$, and replace each $f(x_j)-f^\star$ by the smallest one.
+\end{proof}
+\inwords{With steps $t_k=10/\sqrt{k+1}$ the bound goes to zero, but slowly, roughly like $\log k/\sqrt k$.}
+
+\subsection{Stochastic gradient descent}
+SGD \cite{robbins1951} is used when the cost is an average over random outcomes (Section~\ref{sec:stoch}). It estimates the gradient from $16$ random samples and uses shrinking steps $t_k=t_0/(1+k)^{0.75}$, with $t_0=1/L$, finally averaging the second half of its points. The steps shrink slowly enough to travel any distance ($\sum t_k=\infty$) and fast enough for the noise to die out ($\sum t_k^2<\infty$). Random numbers are seeded, so runs can be repeated.
+
+% ============================================================== formulations
+\section{Harder Versions of the Problem}\label{sec:formulations}
+Our main problem is smooth and has one variable, so it is too easy to show how the methods differ. Three further versions are used only for study; the signals are always controlled with $J$.
+
+\subsection{A version with corners}
+Since $J$ is smooth, a subgradient method on it is just gradient descent. We therefore also study
+$\Jns(g)=\sum_iw_i\pos{a_i}+\beta\sum_i\lambda_i(C-g_i)^2$, without the square. It is convex but has a corner wherever a queue becomes empty.
+\begin{example}[Minimum at a corner]
+For $q=(20,1)$ the slope of the one-variable function is $-3.9+0.06g$ for $g<60$ and $-3.4+0.06g$ for $g>60$. At $g=60$ it jumps from $-0.3$ to $+0.2$. Zero lies in between, so $g^\star=60$ and $\Jns^\star=75$, although the derivative is never zero. Starting at $40$, the subgradient method visits $55$, $59.2$, $61.2$, $59.9,\dots$, oscillating towards $60$.
+\end{example}
+
+\subsection{Random arrivals}\label{sec:stoch}
+Real arrivals are random. Let $A_i$ be Poisson with mean $\lambda_iC$ and
+\[
+F(g)=\E\Bigl[\sum_iw_i\pos{q_i+A_i-\mu_ig_i}^2\Bigr]+\beta\sum_i\lambda_i(C-g_i)^2 .
+\]
+\begin{proposition}
+$F$ is convex and $F(g)\ge J(g)$.
+\end{proposition}
+\begin{proof}
+For every outcome the expression is convex, and an average of convex functions is convex. Jensen's inequality says $\E[h(X)]\ge h(\E X)$ for convex $h$; apply it with $X=q_i+A_i-\mu_ig_i$ and $h$ from Lemma~\ref{lem:h}.
+\end{proof}
+Because $h$ is smooth and its derivative grows only linearly, the sampled gradient is an \emph{unbiased} estimate of $\nabla F$. The best split for $F$ can differ from that for $J$, mainly when a queue is close to empty.
+
+\subsection{Two variables with a penalty}
+Instead of forcing $g_1+g_2=G$, penalize breaking it, with $r=g_1+g_2-G$:
+\[
+P_\rho(g)=J(g)+\frac\rho2r^2,\qquad\nabla^2P_\rho=\begin{pmatrix}d_1+\rho&\rho\\\rho&d_2+\rho\end{pmatrix},
+\]
+where $d_i=2w_i\mu_i^2[a_i>0]+2\beta\lambda_i$ (the bracket $[a_i>0]$ is 1 when true, else 0).
+\begin{proposition}\label{prop:cond}
+For $d_1,d_2>0$ the condition number of this matrix behaves like $4\rho/(d_1+d_2)$ as $\rho\to\infty$.
+\end{proposition}
+\begin{proof}
+The eigenvalues $\lambda_\pm$ have sum $d_1+d_2+2\rho$ and product $d_1d_2+\rho(d_1+d_2)$. The small one stays bounded, so $\lambda_+\approx2\rho$. Then $\lambda_-=\text{product}/\lambda_+\to(d_1+d_2)/2$. Divide the two.
+\end{proof}
+\inwords{A large $\rho$ enforces the budget well but creates a long narrow valley. In Example~\ref{ex:B} the formula gives $4\cdot100/1.06\approx377$; computing directly gives $378$. At a solution inside the limits $r=-(\partial J/\partial g_i)/\rho$, so the violation shrinks like $1/\rho$ while $\rho r$ approaches the multiplier $\nu$.}
+
+% =================================================================== numerics
+\section{Comparing the Algorithms}\label{sec:numerics}
+\paragraph{Checking the mathematics first.} Before programming, $135$ automated checks compared the core formulas with direct computation (for example, derivatives against finite differences, with largest relative error $2.7\times10^{-8}$); all passed. Further random tests cover equations~\eqref{eq:dphi} and~\eqref{eq:closed}, Propositions~\ref{prop:flat}, \ref{prop:armijo}, \ref{prop:momentum} and~\ref{prop:cond}, and Theorem~\ref{thm:contraction}. Such tests support the statements; the proofs justify them.
+
+\subsection{Test 1: our real problem}
+We recorded $1380$ traffic states from the simulation and solved each with every method, starting from an equal split, with no time limit. ``Optimal plan'' means the rounded whole-second answer is the best possible.
 \begin{table}[H]
 \centering
-\caption[Track T3: test functions]{Track T3: median iterations; quadratics are $20$ random problems in ten variables.}\label{tab:t3}
-\generated{t3}
+\caption{Test 1: the one-variable problem on recorded states. Times depend on the computer.}\label{tab:t1}
+\footnotesize\generated{t1}
 \end{table}
-On ten-variable quadratics Newton terminates in one step, and BFGS and conjugate gradient in ten, matching finite-termination theory. Projected gradient solves Rosenbrock's problem only after more than $10^4$ iterations. Gradient descent and momentum were not run on it, since their fixed step requires a global Lipschitz constant that this function lacks; SGD and the subgradient method address other problem classes. Dimensions this small support no conclusion about large-scale behaviour.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{generated/convergence.pdf}
+\caption{How fast the gap to the true minimum shrinks (median over $100$ states, logarithmic axes).}\label{fig:conv}
+\end{figure}
+\textbf{Reading the results.} Every exact method finds an optimal plan in every state, so \textbf{they all give the same traffic signal}. Newton, BFGS and conjugate gradient usually need one step, because the function is a parabola on each piece. Gradient descent with $t=1/L_\varphi$ also needs one step when both queues stay non-empty, and more otherwise. Momentum is slowest of the smooth methods, as Proposition~\ref{prop:momentum} suggests. SGD solves the random version and never meets an exact stopping test; in $100$ steps it found the optimal plan in $89$ of $100$ states.
+
+\subsection{Test 2: a badly conditioned version}
+\begin{table}[H]
+\centering
+\caption{Test 2: median number of steps for the penalty problem ($200$ states, at most $20\,000$ steps).}\label{tab:t2}
+\small\generated{t2}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{generated/conditioning.pdf}
+\caption{Steps needed as the penalty $\rho$ grows (logarithmic axes).}\label{fig:cond}
+\end{figure}
+Now the methods separate. Gradient descent and projected gradient need about ten times more steps when $\rho$ grows from $10$ to $100$, matching $\kappa\approx4\rho/(d_1+d_2)$. Momentum barely changes. Methods using curvature (Newton, BFGS, conjugate gradient) need only a few steps. A small $\rho$ is quicker but breaks the budget badly.
+
+\subsection{Test 3: standard test functions}
+We use random convex quadratics, and \emph{Rosenbrock's function} \cite{rosenbrock1960} $\sum_i\bigl[100(x_{i+1}-x_i^2)^2+(1-x_i)^2\bigr]$, which is \textbf{non-convex}: its minimum lies at the bottom of a narrow curved valley.
+\begin{table}[H]
+\centering
+\caption{Test 3: median number of steps. Quadratics: $20$ random problems with $10$ variables.}\label{tab:t3}
+\small\generated{t3}
+\end{table}
+On the quadratics Newton needs $1$ step and BFGS and conjugate gradient need $10$ (the number of variables), as theory says. On the non-convex Rosenbrock function curvature matters enormously: Newton, BFGS and conjugate gradient need tens of steps, projected gradient more than ten thousand. Gradient descent and momentum were not run on it, since their fixed step needs a global $L$, which this function does not have. These small problems say nothing about large-scale behaviour.
 
 % ===================================================================== system
-\chapter{Simulation System}\label{ch:system}
-\section{Architecture}
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[node distance=7mm and 9mm,>=Latex,
-  box/.style={draw=black!60,rounded corners=2pt,align=center,minimum height=10mm,minimum width=30mm,font=\small}]
-  \node[box] (sumo) {SUMO\\simulator};
-  \node[box,right=of sumo] (state) {State collector\\and estimator};
-  \node[box,right=of state] (opt) {Controller\\model + solver};
-  \node[box,below=of opt] (val) {Validator\\and fallback};
-  \node[box,left=of val] (sig) {Signal state\\machine};
-  \draw[->] (sumo)--(state) node[midway,above,font=\scriptsize]{TraCI};
-  \draw[->] (state)--(opt);
-  \draw[->] (opt)--(val);
-  \draw[->] (val)--(sig);
-  \draw[->] (sig)-|(sumo);
-\end{tikzpicture}
-\caption[Control loop]{The control loop. The optimizer proposes, the validator checks and the signal controller executes; the mathematical modules have no dependence on the simulator.}\label{fig:arch}
-\end{figure}
-The system is written in Python and coupled to the SUMO microscopic simulator \cite{lopez2018} through its TraCI interface (Figure~\ref{fig:arch}).
-
-\section{Network and demand}
-One junction with four approaches of nominal length $300$\,m, one lane each, speed limit $50$\,km/h, through movements only, time step $1$\,s. Vehicle teleporting is disabled, and any collision or teleport marks a run invalid. Arrivals form a Poisson process on each approach; departure times are generated in advance from the scenario and seed, so that every controller receives \emph{identical vehicles}.
-\begin{table}[ht]
-\centering
-\caption{Demand scenarios: arrival rate per approach and flow ratio $Y=\sum_i\lambda_i/\mu_i$.}\label{tab:scen}
+\section{Simulation and Experiment Design}\label{sec:system}
+\subsection{The simulator}
+We use SUMO, a vehicle-by-vehicle traffic simulator \cite{lopez2018}, controlled from Python. The junction has four roads about $300$\,m long, one lane each, speed limit $50$\,km/h, and a time step of $1$\,s. Vehicles arrive randomly (a Poisson process). For a given random \emph{seed} every controller receives exactly the same vehicles, which makes comparisons fair. A run with a collision or a vehicle removed by the simulator is marked invalid.
+\begin{table}[H]
+\centering\small
+\caption{Traffic scenarios (arrival rate per road, vehicles per second). $Y=\sum_i\lambda_i/\mu_i$ is the fraction of time needed as green.}\label{tab:scen}
 \begin{tabular}{lccc}
 \toprule
-Scenario & $\lambda_{\mathrm{NS}}$ (veh/s) & $\lambda_{\mathrm{EW}}$ (veh/s) & $Y$\\
+Scenario & North--South & East--West & $Y$\\
 \midrule
 Low & 0.05 & 0.05 & 0.19\\
 Medium & 0.12 & 0.12 & 0.46\\
 High & 0.20 & 0.20 & 0.77\\
 NS dominant & 0.28 & 0.10 & 0.74\\
 EW dominant & 0.10 & 0.28 & 0.74\\
-Changing & \multicolumn{2}{c}{NS dominant, then EW dominant halfway} & 0.74\\
+Changing & \multicolumn{2}{c}{NS dominant first, then EW dominant} & 0.74\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Calibration of the discharge rate}\label{sec:calib}
-An approach was kept saturated and departures per cycle counted for displayed greens of $15$--$55$\,s ($5$ seeds, $60$ fully queued cycles per duration). Least squares gives $N=0.5173\,g-0.510$ (residual standard deviation $0.56$ vehicles), Figure~\ref{fig:sat}. The slope corresponds to $1862$ veh/h; the intercept shows that effective green is about $0.99$\,s shorter than displayed green. The model therefore uses $s_i=1860$ veh/h, and the signal displays one second more than the optimized effective green.
-\begin{figure}[ht]
+\subsection{Measuring the discharge rate}
+We kept one road full and counted vehicles leaving for greens of $15$ to $55$ seconds. A straight-line fit gives vehicles $=0.5173\,g-0.510$ (Figure~\ref{fig:sat}). The slope means $1862$ vehicles per hour of green; we use $1860$. The negative intercept shows that about one second of each green is lost at start-up, which is why the lights show one second more than planned.
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=0.66\linewidth,height=55mm,xlabel={Displayed green (s)},ylabel={Vehicles per cycle},
+\begin{axis}[width=0.55\linewidth,height=46mm,xlabel={Displayed green (s)},ylabel={Vehicles per cycle},
   grid=major,grid style={black!10},tick label style={font=\scriptsize},label style={font=\small},
   legend pos=north west,legend style={font=\scriptsize,draw=none}]
 \addplot[only marks,mark=*,blue!70!black] coordinates {(15,7.10) (25,12.53) (35,17.75) (45,22.73) (55,27.87)};
-\addlegendentry{mean observed}
+\addlegendentry{measured}
 \addplot[domain=12:58,thick,black!60] {0.5173*x-0.510};
-\addlegendentry{$0.5173\,g-0.510$}
+\addlegendentry{fitted line}
 \end{axis}
 \end{tikzpicture}
-\caption{Saturation-flow measurement.}\label{fig:sat}
+\caption{Measuring the discharge rate.}\label{fig:sat}
 \end{figure}
 
-\section{State estimation}
-A queue is the number of halted vehicles on an approach plus those waiting to enter it because it is full. Arrival rates are sliding-window counts $N/\Delta t$, the maximum-likelihood estimate for a Poisson process, with variance $\lambda/\Delta t$: a longer window is less noisy but slower to adapt. Each phase is represented by its \emph{critical} approach, the one with the larger $q+\lambda C$. Counting vehicles outside a full road assumes perfect detection; without it, demand is badly underestimated precisely when roads fill.
+\subsection{Measurements and safety}
+A queue is the number of stopped vehicles on a road, plus any waiting to get onto a full road. This assumes perfect sensors. Arrival rates are $N/\Delta t$ over a recent window: a long window is less noisy but reacts more slowly. Each phase has two roads, and we use the busier one (larger $q+\lambda C$). Yellow and all-red are never skipped, plans change only between cycles, and any invalid or late plan is replaced by the equal split and counted. Tests compare the light colours observed in real runs with the plans.
 
-\section{Signal safety and integer plans}
-Each cycle passes through the fixed sequence NS green, yellow, all-red, EW green, yellow, all-red. A plan can be loaded only at a cycle boundary. The continuous solution is rounded to whichever of its floor and ceiling has the smaller objective. Every plan is validated (integral, within bounds, summing to $G$, from a successful solver call, within a $0.1$\,s wall-clock budget); otherwise the equal split is applied and the event recorded. Tests read the signal states from real runs and compare them with the plans, including under injected faults.
-
-% ===================================================================== design
-\chapter{Experimental Design}\label{ch:design}
-\section{Controllers}
+\subsection{Controllers compared}
 \begin{description}[leftmargin=!,labelwidth=34mm]
-  \item[Fixed equal] $g_1=g_2=G/2$.
-  \item[Fixed calibrated] split proportional to $\lambda_i/\mu_i$ using the \emph{true} long-run demand, which no other controller is given.
-  \item[Queue-proportional] $g_1=Gq_1/(q_1+q_2)$, bounded.
-  \item[Actuated] SUMO's gap-based signal, same green limits and clearances; it extends a green while vehicles are detected, so its cycle length varies.
-  \item[Adaptive] problem~\eqref{eq:P} solved each cycle by Algorithm~\ref{alg:pg}.
+  \item[Fixed equal] always half of the green each.
+  \item[Fixed calibrated] fixed split proportional to $\lambda_i/\mu_i$, \emph{using the true average demand}, which no other controller is given.
+  \item[Queue-based] green proportional to the current queues.
+  \item[Actuated] SUMO's sensor-based signal: it keeps a green while vehicles keep arriving, so its cycle length varies.
+  \item[Adaptive (ours)] solves~\eqref{eq:P} each cycle with projected gradient.
 \end{description}
 
-\section{Measures}
-The primary measure, fixed before evaluation, is \emph{waiting time per vehicle including time waiting to get onto a full road}, over all vehicles scheduled to depart in the measured period; unfinished vehicles contribute their delay so far. Including entry delay prevents a controller from appearing good merely by keeping vehicles out. Secondary measures include total delay, worst-approach delay, queues, stops and throughput. Each run consists of $600$\,s warm-up followed by $3600$\,s measurement.
+\subsection{Fair testing}
+\textbf{Main measure:} average waiting time per vehicle, \emph{including time spent waiting to get onto a full road}, so a signal cannot look good by keeping vehicles out. Each run is $10$ minutes of warm-up and $60$ minutes of measurement. Settings were tuned on seeds $1$--$5$, then fixed, and evaluation used $20$ \emph{different} seeds. Experiment~1 used seeds $101$--$120$ ($480$ runs); Experiment~2 used seeds $201$--$220$ ($840$ runs) and was planned before those seeds were simulated.
 
-\section{Tuning and evaluation}
-Parameters were chosen on seeds $1$--$5$ by the smallest geometric mean, over scenarios, of the primary measure relative to the default setting; they were then frozen. Evaluation used $20$ different seeds. Two experiments were run:
-\begin{itemize}
-  \item \textbf{Experiment 1} ($480$ runs, seeds $101$--$120$): four controllers.
-  \item \textbf{Experiment 2} ($840$ runs, seeds $201$--$220$): seven controller variants, planned after Experiment~1 and fixed before any of its evaluation seeds were simulated.
-\end{itemize}
-
-\section{Statistical analysis}
-For each scenario, controllers are compared \emph{pairwise by seed}: with differences $D_s=X_s-Y_s$, $s=1,\dots,n$, we report $\bar D$ and the interval $\bar D\pm t_{n-1,0.975}\,S_D/\sqrt n$, test location by the Wilcoxon signed-rank test \cite{wilcoxon1945}, and control the family-wise error rate across all comparisons of a measure by Holm's step-down procedure \cite{holm1979}. A difference is called clear if the adjusted $p<0.05$. ``Not clear'' does not establish equality. With a common random-number design, pairing removes the large between-seed variability.
+\textbf{Statistics.} For each seed we subtract the two controllers' results (a \emph{paired} comparison), which removes the luck of the traffic. We report the mean difference with a $95\%$ confidence interval (a plausible range for it), and a Wilcoxon signed-rank test \cite{wilcoxon1945}, whose $p$-value measures how surprising the differences would be if there were no real difference. Since many comparisons are made, Holm's method \cite{holm1979} makes the test stricter. We call a difference \emph{clear} if the adjusted $p<0.05$; ``not clear'' does not prove equality.
 
 % ==================================================================== results
-\chapter{Traffic Results}\label{ch:results}
-\section{Experiment 1: a correct solver, a poor controller}
-\begin{table}[ht]
-\centering
-\caption[Experiment 1: waiting per vehicle]{Experiment 1: mean waiting per vehicle (s) $\pm$ half-width of the $95\%$ interval; best in bold.}\label{tab:e1}
+\section{Results}\label{sec:results}
+\subsection{Experiment 1: a correct solver but a poor controller}
+\begin{table}[H]
+\centering\small
+\caption{Experiment 1: average waiting per vehicle in seconds ($\pm$ half-width of the $95\%$ interval); lower is better, best in bold.}\label{tab:e1}
 \generated{wait_m9}
 \end{table}
-All $480$ runs were valid and every solver call in the measured period converged. Nevertheless the adaptive controller lost to the calibrated fixed signal in four of six scenarios (Table~\ref{tab:e1}). It beat queue-proportional control in five, and its large advantage appeared where demand changes.
+All $480$ runs were valid, and the solver converged at every decision in the measured period. Yet our controller lost to the calibrated fixed signal in four of six scenarios. It beat the queue-based rule in five, and was far ahead of the fixed signals when traffic changed. Since the solver was working, we examined its \emph{inputs}.
 
-\section{Diagnosis: the instant of measurement}
-Both queues were read at the cycle start, immediately before the North--South green. Consider a fluid approximation with ample green and equal demand $\lambda$. At that instant the North--South queue has accumulated throughout its red interval, of length about $C-g_1\approx50$\,s, whereas East--West finished being served only about $5$\,s earlier. Hence one expects readings near
+\subsection{Why it struggled: the moment of measurement}
+Both queues were read at the start of the cycle, just before North--South turned green. At that moment North--South has been waiting for its whole red period, about $50$\,s, while East--West was served only about $5$\,s earlier. With equal arrival rate $\lambda$ one therefore expects roughly
 \[
-q_{\mathrm{NS}}\approx\lambda(C-g_1),\qquad q_{\mathrm{EW}}\approx\lambda\cdot 5\,\mathrm s\ll q_{\mathrm{NS}},
+q_{\mathrm{NS}}\approx\lambda\cdot50,\qquad q_{\mathrm{EW}}\approx\lambda\cdot5 .
 \]
-even though the two directions are statistically identical. For $\lambda=0.12$ this heuristic gives about $6$ and $0.6$ vehicles. Equation~\eqref{eq:queue} implicitly assumes that each $q_i$ is measured at a corresponding point of the phase's own cycle; the measurement violated that assumption. The solver then correctly optimized biased data.
+For $\lambda=0.12$ this predicts about $6$ and $0.6$ vehicles, although the two directions are identical! Equation~\eqref{eq:queue} assumes both queues are measured at the same point of their own cycle. The solver was correctly optimizing biased data.
 
-\paragraph{Correction (own-green measurement, OG).} Each queue is read as its own green begins; the East--West reading is used at the next decision and is therefore part of a cycle old. The objective, solver and signal sequence are unchanged. Table~\ref{tab:queues} confirms the predicted symmetry.
-\begin{table}[ht]
-\centering
-\caption[Measured queues and greens]{Experiment 2, adaptive controller: mean queue used and mean effective green, North--South / East--West.}\label{tab:queues}
+\textbf{Correction.} We call the old rule \emph{cycle-start} (CS) measurement. In the new \emph{own-green} (OG) rule each queue is read just as its own green begins; the East--West value is then used at the next decision, so it is a little old. The objective, solver and signal sequence do not change. Table~\ref{tab:queues} and Figure~\ref{fig:ts} show that the imbalance in the measurements disappears.
+\begin{table}[H]
+\centering\small
+\caption{Our controller in Experiment 2: average queue used and average green given, written as North--South / East--West.}\label{tab:queues}
 \generated{queues}
 \end{table}
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{generated/timeseries.pdf}
-\caption[One run before and after the correction]{One run on identical high-demand traffic (seed $201$): queues used and greens chosen under the two measurement rules. The shaded interval is the warm-up.}\label{fig:ts}
+\includegraphics[width=0.95\linewidth]{generated/timeseries.pdf}
+\caption{One run with identical high traffic, before and after the correction. The grey part is the warm-up.}\label{fig:ts}
 \end{figure}
 
-Since this idea arose from inspecting results, it was evaluated on unused seeds, with the old controller run beside the new one, and with an actuated baseline added.
+Because we found this by looking at results, we tested it on \emph{new} traffic, with the old version run beside the new one, and added the actuated signal.
 
-\section{Experiment 2}\label{sec:exp2}
-\begin{table}[ht]
+\subsection{Experiment 2}
+\begin{table}[H]
 \centering
-\caption[Experiment 2: waiting per vehicle]{Experiment 2: mean waiting per vehicle (s) $\pm$ half-width of the $95\%$ interval; best in bold. CS: cycle-start, OG: own-green measurement.}\label{tab:e2}
-\widetab{wait_m9b}
+\caption{Experiment 2: average waiting per vehicle (s), lower is better. CS: cycle-start, OG: own-green; Adap.: our controller; QP: queue-based.}\label{tab:e2}
+\resizebox{\linewidth}{!}{\generated{wait_m9b}}
 \end{table}
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{generated/means_m9b.pdf}
-\caption[Experiment 2: means and intervals]{Experiment 2: means and $95\%$ intervals. Panels have different scales.}\label{fig:means}
+\includegraphics[width=0.92\linewidth]{generated/paired_m9b.pdf}
+\caption{Corrected controller minus each other controller. Points left of zero mean ours waited less; hollow points mean no clear difference.}\label{fig:paired}
 \end{figure}
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{generated/paired_m9b.pdf}
-\caption[Experiment 2: paired differences]{Experiment 2: adaptive (OG) minus each baseline. Negative values favour the adaptive controller; hollow markers indicate no clear difference after Holm correction.}\label{fig:paired}
-\end{figure}
-\begin{table}[ht]
-\centering
-\caption[Experiment 2: verdicts]{Number of scenarios in which adaptive (OG) is clearly better or worse than each baseline on the primary measure.}\label{tab:tally}
+\begin{table}[H]
+\centering\small
+\caption{In how many of the six scenarios the corrected controller is clearly better or worse.}\label{tab:tally}
 \generated{tally_m9b}
 \end{table}
+The corrected controller is clearly better than the original in four scenarios and clearly worse in one (East--West dominant, by under $1$\,s). It beats the queue-based rule, with either measurement, in all six. It is not clearly different from the calibrated fixed signal in five, and far better when traffic changes, \emph{without being told the demand}. The actuated signal beats it in all six. All $840$ runs were valid, with no collisions, and seven repeated runs gave the same measurements.
 
-Tables~\ref{tab:e2} and~\ref{tab:tally} show that the corrected controller
-\begin{enumerate}[label=(\alph*)]
-  \item is clearly better than its original version in four scenarios and clearly worse in one (East--West dominant, by under $1$\,s);
-  \item is better than queue-proportional control, under either measurement, in all six;
-  \item is not clearly different from the calibrated fixed signal in five, and far better when demand changes, \emph{without being told the demand};
-  \item is worse than the actuated signal in all six.
-\end{enumerate}
-All $840$ runs were valid, without collisions or infeasible plans, and seven repeated runs reproduced every non-timing measure. The full paired comparisons appear in Appendix~\ref{app:tables}.
+\textbf{Light traffic.} Tuning chose $\beta=0$. By Proposition~\ref{prop:flat}(a), if both queues can be cleared, the equal split is already optimal and is returned. That is why, in low traffic, our controller's waiting time equals that of the equal-split signal.
 
-\paragraph{Behaviour in light traffic.} Tuning selected $\beta=0$. By Proposition~\ref{prop:flat}(a), whenever both queues can be cleared the equal split is optimal and is returned (Remark~\ref{rem:flat}); accordingly the controller's waiting time in the low scenario coincides with that of the equal-split signal.
-
-\section{Which change produced the improvement?}
-The corrected controller differs from the original both in its measurement rule and in its tuned parameters (``old'': $\beta=1.6$, window $90$\,s; ``new'': $\beta=0$, window $360$\,s). To separate the two, the remaining two combinations of this $2\times2$ design were simulated on the same seeds ($240$ further runs). This analysis was made \emph{after} the results were known; nothing was tuned or selected with it.
-\begin{table}[ht]
-\centering
-\caption[Factorial follow-up]{Mean waiting per vehicle (s) in the $2\times2$ design, and the paired effect $\Delta$ of changing the measurement from CS to OG at old and at new parameters. $\dagger$: not clear after Holm correction.}\label{tab:abl}
+\subsection{Was it really the measurement?}
+The corrected controller also had newly tuned settings (old: $\beta=1.6$, window $90$\,s; new: $\beta=0$, window $360$\,s). To separate the two changes we ran all four combinations on the same traffic ($240$ extra runs). This was done after seeing the results, and nothing was chosen with it.
+\begin{table}[H]
+\centering\small
+\caption{Average waiting (s) for all four combinations, and the effect $\Delta$ of changing CS to OG (negative is good). $\dagger$: not clear.}\label{tab:abl}
 \generated{ablation}
 \end{table}
-Table~\ref{tab:abl} shows that in high, North--South dominant and changing demand the measurement change lowers waiting substantially \emph{at either parameter setting}, while the new parameters alone make three scenarios worse. The two factors interact: in East--West dominant demand, own-green measurement is harmful with the old parameters and beneficial with the new ones. The large gains are therefore attributable to the measurement, though not independently of the parameters in every scenario.
+In high, North--South dominant and changing traffic, the new measurement lowers waiting a lot \emph{with either settings}, while changing only the settings makes three scenarios worse. So the large gains come from the measurement. The two changes do interact: in East--West dominant traffic the new measurement hurts with the old settings and helps with the new ones.
 
-\section{Parameter sensitivity}
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.78\linewidth]{generated/sensitivity.pdf}
-\caption[Sensitivity to the parameters]{Tuning score of the corrected controller against $\beta$ and window length (tuning seeds; lower is better).}\label{fig:sens}
-\end{figure}
-Figure~\ref{fig:sens} shows a flat region for small $\beta$ and rapid deterioration for large $\beta$. Both selected values lie on the boundary of the search grid ($\beta$ cannot be negative; longer windows were not tried), and the gain over the default setting is below $2\%$. For the actuated signal, tuning the maximum and detector gaps (both $2$\,s) gained about $13\%$.
-
-\section{Secondary measures}
-\begin{table}[ht]
-\centering
-\caption{Experiment 2: delay on the worst approach (s).}
-\widetab{worst_approach_delay_s_m9b}
-\end{table}
-\begin{table}[ht]
-\centering
-\caption{Experiment 2: average number of halted vehicles.}
-\widetab{avg_queue_veh_m9b}
-\end{table}
-\begin{table}[ht]
-\centering
-\caption{Experiment 2: vehicles discharged in the measured period (higher is better).}
-\widetab{throughput_veh_m9b}
-\end{table}
-Total delay and queue length agree broadly with the primary measure. Worst-approach delay is less favourable: in the two unbalanced scenarios queue-proportional control with own-green measurement is better on it than the adaptive controller, and in East--West dominant demand the original adaptive controller is too. Throughput differs little wherever the signal is not oversaturated, because all arriving vehicles are eventually served; it collapses for fixed splits that starve the dominant direction.
+\subsection{Other observations}
+Both chosen settings lie at the edge of the values tried ($\beta$ cannot be negative; longer windows were not tried), and tuning gained less than $2\%$. Tuning the actuated signal gained about $13\%$. Total delay and queue length agree broadly with waiting time. The worst single road is less favourable: in the two unbalanced scenarios the corrected queue-based rule treats it better than our controller does, and in East--West dominant traffic so does our original version.
 
 % ================================================================= discussion
-\chapter{Discussion and Conclusion}\label{ch:conclusion}
-\section{Discussion}
+\section{Discussion and Conclusion}\label{sec:conclusion}
+\subsection{What we learnt}
 \begin{enumerate}
-  \item \textbf{Solving the model is not enough.} Convergence of the optimizer was verified in both experiments; the large improvement came from making the measurement consistent with the model.
-  \item \textbf{When adaptivity pays.} Against fixed signals the gain is large only for unbalanced or changing demand. Under stationary demand a fixed split chosen with knowledge of that demand is about as good.
-  \item \textbf{Algorithm versus objective.} For the one-dimensional problem all deterministic methods yield the same signal. Their differences appear under ill-conditioning, as theory predicts.
-  \item \textbf{The red-time term.} Its tuned weight fell from $1.6$ with biased measurements to $0$ with corrected ones. We conjecture, but have not tested, that it was compensating for the bias.
-  \item \textbf{The actuated signal} is superior throughout. It responds every second and shortens its cycle in light traffic, whereas our controller commits to a fixed $90$\,s cycle from a prediction. The two differences act together, and this study cannot apportion the gap between them.
+  \item \textbf{A correct solver is not enough.} The big improvement came from measuring the inputs in the way the model assumes.
+  \item \textbf{When adapting helps.} Compared with fixed signals, the gain is large only for unbalanced or changing traffic.
+  \item \textbf{Algorithm and objective.} On our small problem all exact methods give the same signal; their differences appear on ill-conditioned and non-convex test problems.
+  \item \textbf{The red-time term} was given zero weight after the correction. We suspect, but have not tested, that before it was compensating for the biased measurement.
+  \item \textbf{The actuated signal} is better throughout. It differs in two ways: it reacts every second, and it shortens its cycle in light traffic, while our controller fixes a $90$\,s cycle from a prediction. This study cannot say how much each difference matters.
 \end{enumerate}
 
-\section{Limitations}
-\begin{itemize}
-  \item A single intersection, one lane per approach, no turning movements, pedestrians or priority vehicles.
-  \item Perfect detection supplied by the simulator.
-  \item A cycle-level queue model, fixed cycle length and one-cycle horizon; the East--West reading under OG is stale by part of a cycle.
-  \item The correction was motivated by earlier results. New seeds protect against fitting particular traffic, not against having chosen the modification after seeing where the design failed.
-  \item Twenty seeds describe variation between traffic realizations, not uncertainty about the model; differences below about $1$\,s are practically negligible even when statistically clear.
-  \item The $0.1$\,s decision limit is a wall-clock limit. In Experiment~2 eight solver calls exceeded the solver's time allowance; repeating the six affected runs changed no run by more than $0.73$\,s and no conclusion.
-\end{itemize}
+\subsection{Limitations}
+One junction, one lane per road, no turning, pedestrians or emergency vehicles; perfect sensors; a simple queue model with a fixed cycle that looks only one cycle ahead. The correction was motivated by earlier results: new traffic protects against fitting particular data, not against choosing the change after seeing the failure. Twenty seeds measure variation in traffic, not whether the model is right, and differences under about $1$\,s hardly matter in practice. The $0.1$\,s time limit depends on the computer: in Experiment~2 eight solver calls exceeded their time; repeating the six affected runs changed no run by more than $0.73$\,s.
 
-\section{Further work}
+\subsection{Future work}
 \begin{enumerate}
-  \item Predict each queue at the start of its green, $\hat q_2=q_2+\lambda_2\tau(g_1)$, making the East--West term depend on $g_1$ through the waiting interval $\tau$.
-  \item Optimize $H$ cycles jointly, with $q_{i,k+1}=\pos{q_{i,k}+\lambda_iC-\mu_ig_{i,k}}$. By induction each $q_{i,k}$ is a convex function of the greens, and $\pos{\cdot}^2$ is convex and non-decreasing, so the problem remains convex; it is in general nonsmooth and has $H$ coupled variables, where the algorithms would separate more sharply.
-  \item Treat the cycle length as a decision variable, and compare with max-pressure control on a network.
+  \item Predict each queue at the start of its green instead of using the last reading.
+  \item Optimize several cycles together, with $q_{i,k+1}=\pos{q_{i,k}+\lambda_iC-\mu_ig_{i,k}}$. This stays convex (a convex, non-decreasing function of a convex function is convex) but has many variables and corners.
+  \item Make the cycle length a variable. This may destroy convexity and give a genuinely non-convex traffic problem.
 \end{enumerate}
 
-\section{Conclusion}
-The division of green time at a two-phase intersection admits a clean convex formulation: continuously differentiable, strongly convex when the red-time term is present, solvable exactly on each piece, and with a meaningful multiplier. Eight algorithms behaved as their theory predicts, with their differences emerging under ill-conditioning. In simulation, the optimization-based controller was only as good as its measurements. Once these matched the model, it equalled an informed fixed signal under steady demand, adapted when demand changed and outperformed a simple heuristic, but it did not reach a standard actuated signal.
+\subsection{Conclusion}
+Splitting green time can be written as a small convex problem that is smooth, has a meaningful multiplier and can even be solved by a formula. Our algorithms behaved as theory predicts. In simulation the controller was only as good as its measurements: once they matched the model, it was not clearly different from a well-informed fixed signal under steady traffic, adapted when traffic changed and beat a simple rule, but it did not reach a standard actuated signal.
 
 % =============================================================== bibliography
-\begin{thebibliography}{99}
-\addcontentsline{toc}{chapter}{Bibliography}
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\addcontentsline{toc}{section}{References}
 \bibitem{armijo1966} L.~Armijo, Minimization of functions having Lipschitz continuous first partial derivatives, \emph{Pacific Journal of Mathematics} \textbf{16} (1966), 1--3.
-\bibitem{beck2017} A.~Beck, \emph{First-Order Methods in Optimization}, SIAM, Philadelphia, 2017.
 \bibitem{boyd2004} S.~Boyd and L.~Vandenberghe, \emph{Convex Optimization}, Cambridge University Press, Cambridge, 2004.
 \bibitem{fletcher1970} R.~Fletcher, A new approach to variable metric algorithms, \emph{The Computer Journal} \textbf{13} (1970), 317--322.
 \bibitem{holm1979} S.~Holm, A simple sequentially rejective multiple test procedure, \emph{Scandinavian Journal of Statistics} \textbf{6} (1979), 65--70.
@@ -861,37 +747,24 @@ The division of green time at a two-phase intersection admits a clean convex for
 \bibitem{webster1958} F.~V.~Webster, \emph{Traffic Signal Settings}, Road Research Technical Paper No.~39, HMSO, London, 1958.
 \bibitem{wilcoxon1945} F.~Wilcoxon, Individual comparisons by ranking methods, \emph{Biometrics Bulletin} \textbf{1} (1945), 80--83.
 \end{thebibliography}
+}
 
-% ================================================================= appendices
 \appendix
-\chapter{Complete Paired Comparisons}\label{app:tables}
-{\small\generated{paired_m9b}}
+\section{Reproducing the Work}\label{app:repro}
+The complete source code, configuration files and result tables are available at \url{\RepoURL}.
 
-\chapter{Reproducibility}\label{app:repro}
-\section{Software}
-Python 3.12.1, NumPy 2.2.6, pandas 2.2.3, SciPy 1.15.1, Matplotlib 3.10.0, SUMO 1.28.0. Experiments ran on a $12$-processor Windows machine, six simulations in parallel. Each experiment stores its resolved configuration, software versions and a fingerprint of the source code; results produced by different code or settings are refused rather than mixed.
-
-\section{Commands}
+Software: Python 3.12.1, NumPy 2.2.6, pandas 2.2.3, SciPy 1.15.1, Matplotlib 3.10.0, SUMO 1.28.0. The code has $670$ unit tests and $60$ tests that run the simulator. The main waiting-time, delay and throughput results and the paired statistics were also recomputed independently from the simulator's raw trip records, with no mismatch.
 {\footnotesize
 \begin{verbatim}
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
 pip install -e ".[dev,sim,eval]"
 python verification/m1_checks.py        # 135 checks of the mathematics
 python report/check_claims.py           # checks of further statements
-pytest                                  # unit tests
-pytest -m sumo                          # tests that run the simulator
+pytest ; pytest -m sumo                 # unit and simulator tests
 python scripts/reproduce_headline.py    # one headline result
-python -m optitraffic.experiments --stage all                  # Experiment 2
-python -m optitraffic.experiments --stage all \
-       --config configs/experiments.yaml                       # Experiment 1 plan
-python scripts/ablation.py              # 2 x 2 follow-up
-python report/make_assets.py            # tables and figures of this report
+python -m optitraffic.experiments --stage all      # Experiment 2
+python scripts/ablation.py              # the four combinations
+python scripts/demo.py                  # watch the signals in the simulator
 \end{verbatim}
 }
-The source code is organised as \texttt{modelling} and \texttt{optimization} (pure NumPy), \texttt{integration} (TraCI), \texttt{control}, \texttt{simulation} and \texttt{evaluation}.
-
-\section{Independent checks}
-The test suite contains $670$ unit tests and $60$ tests that run the simulator. In addition, the main waiting-time, delay and throughput measures of all evaluation runs of both experiments were recomputed independently from the simulator's raw trip records, and the paired statistics were recomputed independently, with no discrepancy.
 
 \end{document}
